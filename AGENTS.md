@@ -27,7 +27,7 @@ Instrucciones y contexto operativo para agentes de IA que trabajen en este repos
 - **No** usar "Onco Tips" ni variantes.
 
 ### Frecuencia y rotación
-- **Cadencia:** 3 publicaciones por semana (**lunes, miércoles y viernes a las 09:17 AM hora CDMX**, `America/Mexico_City`, ejecutado vía GitHub Actions en `17 15 * * 1,3,5`).
+- **Cadencia:** 3 publicaciones por semana (**lunes, miércoles y viernes a las 09:17 AM hora CDMX**, `America/Mexico_City`, vía GitHub Actions `workflow_dispatch` disparado por **`cron-job.org`** — pendiente de configurar — con `cron: "17 15 * * 1,3,5"` como respaldo).
 - **Rotación de temas:** Llevar control en `onco-updates/historial.json` (ya activo; usar `onco-updates/motor/generar.py` para nuevas entregas) para rotar sin repetir entre:
   1. Patología mamaria (NCCN Mama / OMS)
   2. Cérvix, VPH y colposcopia (ESMO 2024 / Atlas UNAM)
