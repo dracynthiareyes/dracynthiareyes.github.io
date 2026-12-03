@@ -141,6 +141,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Publicador Instagram Graph API para OncoUpdates")
     parser.add_argument("--fecha", help="Fecha YYYY-MM-DD (por defecto hoy en America/Mexico_City)")
     parser.add_argument("--numero", type=int, help="Forzar publicación de un número específico")
+    parser.add_argument("--solo-facebook", action="store_true", help="Publicar únicamente en la Página de Facebook (sin duplicar en Instagram)")
     parser.add_argument("--dry-run", action="store_true", help="Valida todo sin llamar a Meta")
     args = parser.parse_args()
 
@@ -170,6 +171,25 @@ def main() -> None:
 
     ig_user_id = os.environ.get("IG_USER_ID", "").strip()
     token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+    fb_page_id = os.environ.get("FB_PAGE_ID", "").strip()
+
+    if args.solo_facebook:
+        if not fb_page_id or not token:
+            print("Faltan variables de entorno FB_PAGE_ID o IG_ACCESS_TOKEN.", file=sys.stderr)
+            sys.exit(1)
+        verificar_url_publica(image_url)
+        fb_page_token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()
+        if not fb_page_token:
+            fb_page_token = obtener_page_access_token(fb_page_id, token)
+        fb_post_id = publicar_en_facebook_page(fb_page_id, fb_page_token, image_url, caption)
+        entrega["fb_post_id"] = fb_post_id
+        HISTORIAL_PATH.write_text(
+            json.dumps(historial, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        print(f"[OK] Publicado solo en Página de Facebook. post_id={fb_post_id}")
+        return
+
     if not ig_user_id or not token:
         print("Faltan variables de entorno IG_USER_ID o IG_ACCESS_TOKEN.", file=sys.stderr)
         sys.exit(1)
@@ -182,7 +202,6 @@ def main() -> None:
     entrega["publicada_en"] = datetime.now(CDMX_TZ).isoformat()
     print(f"[OK] Publicado en Instagram. media_id={media_id}")
 
-    fb_page_id = os.environ.get("FB_PAGE_ID", "").strip()
     if fb_page_id:
         try:
             fb_page_token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()

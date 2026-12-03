@@ -10,6 +10,13 @@ on:
       fecha:
         description: "Fecha YYYY-MM-DD opcional (vacío = hoy en CDMX)"
         required: false
+      numero:
+        description: "Número de entrega opcional (ej. 4)"
+        required: false
+      solo_facebook:
+        description: "Publicar solo en Página de Facebook (sin duplicar Instagram)"
+        type: boolean
+        default: false
       dry_run:
         description: "Simular sin publicar en Instagram"
         type: boolean
@@ -37,11 +44,19 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           INPUT_FECHA: ${{ github.event.inputs.fecha }}
+          INPUT_NUMERO: ${{ github.event.inputs.numero }}
+          INPUT_SOLO_FACEBOOK: ${{ github.event.inputs.solo_facebook }}
           INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
           ARGS=""
           if [ -n "$INPUT_FECHA" ]; then
             ARGS="$ARGS --fecha $INPUT_FECHA"
+          fi
+          if [ -n "$INPUT_NUMERO" ]; then
+            ARGS="$ARGS --numero $INPUT_NUMERO"
+          fi
+          if [ "$INPUT_SOLO_FACEBOOK" = "true" ]; then
+            ARGS="$ARGS --solo-facebook"
           fi
           if [ "$INPUT_DRY_RUN" = "true" ]; then
             ARGS="$ARGS --dry-run"
