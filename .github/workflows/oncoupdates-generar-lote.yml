@@ -1,0 +1,60 @@
+name: Generar lote semanal OncoUpdates
+
+on:
+  schedule:
+    # Viernes a las 11:00 AM hora CDMX (UTC-6 todo el año = 17:00 UTC)
+    # Respaldo del disparador puntual en cron-job.org
+    - cron: "0 17 * * 5"
+  workflow_dispatch:
+    inputs:
+      cantidad:
+        description: "Cantidad de entregas a generar (default 3)"
+        required: false
+        default: "3"
+      forzar:
+        description: "Generar aunque ya haya entregas pendientes programadas"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  generar-lote:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Pillow y fuentes para renderizado
+        run: |
+          python3 -m pip install --quiet Pillow
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-liberation fonts-dejavu-core
+
+      - name: Generar siguiente lote desde banco_temas.json
+        env:
+          INPUT_CANTIDAD: ${{ github.event.inputs.cantidad }}
+          INPUT_FORZAR: ${{ github.event.inputs.forzar }}
+        run: |
+          CANTIDAD="${INPUT_CANTIDAD:-3}"
+          ARGS="--cantidad $CANTIDAD"
+          if [ "$INPUT_FORZAR" = "true" ]; then
+            ARGS="$ARGS --forzar"
+          fi
+          python3 onco-updates/motor/generar.py lote-semanal $ARGS
+
+      - name: Guardar nuevas entregas y actualizar historial.json
+        run: |
+          if [ -n "$(git status --porcelain onco-updates/entregas onco-updates/historial.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add onco-updates/entregas onco-updates/historial.json
+            git commit -m "feat(onco-updates): generar lote semanal automático"
+            git push
+          fi

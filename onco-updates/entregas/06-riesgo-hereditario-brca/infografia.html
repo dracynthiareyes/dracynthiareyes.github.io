@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>OncoUpdates 06 — Antecedentes familiares de cáncer de mama u ovario</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      font-family: "Avenir Next", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      background: #FDF4F7;
+      color: #3A1626;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      padding: 46px 58px 42px 58px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at 92% 8%, rgba(248, 207, 224, 0.55) 0%, rgba(253, 244, 247, 0) 42%),radial-gradient(circle at 8% 92%, rgba(241, 167, 197, 0.35) 0%, rgba(253, 244, 247, 0) 40%),linear-gradient(165deg, #FFF9FB 0%, #FDF4F7 55%, #FBEBF1 100%);
+    }
+    .frame-accent {
+      position: absolute;
+      inset: 22px;
+      border: 1.5px solid rgba(201, 154, 59, 0.28);
+      border-radius: 28px;
+      pointer-events: none;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+    .badges { display: flex; align-items: center; gap: 14px; }
+    .badge-onco {
+      background: linear-gradient(135deg, #6B1737 0%, #9E2656 100%);
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 11px 24px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(107, 23, 55, 0.22);
+    }
+    .badge-cat {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(200, 62, 114, 0.28);
+      color: #8F224B;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 999px;
+    }
+    .logo-wrap {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 4px;
+      box-shadow: 0 8px 24px rgba(107, 23, 55, 0.06);
+      border: 1.5px solid #C99A3B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .hero { z-index: 2; }
+    .hero h1 {
+      font-family: "Georgia", "Palatino", serif;
+      font-size: 52px;
+      line-height: 1.12;
+      font-weight: 700;
+      color: #4D0F2B;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 .highlight { color: #C83E72; font-style: italic; }
+    .hero-divider {
+      width: 88px;
+      height: 4px;
+      background: linear-gradient(90deg, #C99A3B 0%, #C83E72 100%);
+      border-radius: 4px;
+      margin: 14px 0 12px 0;
+    }
+    .hero p {
+      font-size: 23px;
+      line-height: 1.38;
+      color: #5C3344;
+      font-weight: 500;
+      max-width: 940px;
+    }
+
+    /* Layout 1: Grid 2x2 */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      z-index: 2;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(200, 62, 114, 0.18);
+      border-radius: 24px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 30px rgba(107, 23, 55, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: rgba(200, 62, 114, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-num {
+      font-family: "Georgia", serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: rgba(200, 62, 114, 0.28);
+    }
+    .card h2 { font-size: 24px; font-weight: 700; color: #4D0F2B; line-height: 1.22; }
+    .card p { font-size: 19px; line-height: 1.42; color: #5C3344; }
+
+    /* Layout 2: 3 Steps */
+    .steps-3 {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 2;
+    }
+    .step-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(200, 62, 114, 0.18);
+      border-left: 6px solid #C83E72;
+      border-radius: 22px;
+      padding: 22px 28px;
+      box-shadow: 0 10px 26px rgba(107, 23, 55, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .step-badge {
+      flex-shrink: 0;
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #6B1737 0%, #9E2656 100%);
+      color: #FFFFFF;
+      font-family: "Georgia", serif;
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-content h2 { font-size: 25px; font-weight: 700; color: #4D0F2B; margin-bottom: 6px; }
+    .step-content p { font-size: 19.5px; line-height: 1.42; color: #5C3344; }
+
+    /* Layout 3: Myth vs Reality */
+    .myth-reality {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 2;
+    }
+    .mr-row {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 16px;
+    }
+    .mr-box {
+      border-radius: 20px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 8px 22px rgba(107, 23, 55, 0.06);
+    }
+    .mr-myth {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px dashed rgba(200, 62, 114, 0.18);
+    }
+    .mr-fact {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #C83E72;
+    }
+    .mr-tag {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #C83E72;
+    }
+    .mr-myth .mr-tag { color: #5C3344; }
+    .mr-box p { font-size: 18.5px; line-height: 1.38; color: #3A1626; font-weight: 500; }
+
+    /* Layout 4: Checklist */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 2;
+    }
+    .check-item {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(200, 62, 114, 0.18);
+      border-radius: 20px;
+      padding: 18px 24px;
+      box-shadow: 0 8px 22px rgba(107, 23, 55, 0.06);
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .check-icon {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(200, 62, 114, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .check-text h2 { font-size: 22px; font-weight: 700; color: #4D0F2B; margin-bottom: 4px; }
+    .check-text p { font-size: 18.5px; line-height: 1.38; color: #5C3344; }
+
+    /* Callout */
+    .callout {
+      background: linear-gradient(135deg, #6B1737 0%, #8E214B 100%);
+      border-radius: 22px;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      z-index: 2;
+      box-shadow: 0 12px 28px rgba(107, 23, 55, 0.22);
+    }
+    .callout-badge {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1.5px solid #C99A3B;
+      border-radius: 16px;
+      padding: 12px 18px;
+      text-align: center;
+      min-width: 112px;
+    }
+    .callout-badge .big {
+      display: block;
+      font-family: "Georgia", serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+    .callout-badge .small {
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FCE8F0;
+      margin-top: 3px;
+    }
+    .callout-text h3 { font-size: 21px; font-weight: 700; color: #FFFFFF; margin-bottom: 4px; }
+    .callout-text p { font-size: 18px; line-height: 1.38; color: #FCE8F0; }
+
+    /* Footer */
+    .footer {
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+    }
+    .brand-info { display: flex; flex-direction: column; gap: 3px; }
+    .handle { font-size: 27px; font-weight: 700; color: #6B1737; letter-spacing: -0.01em; }
+    .credentials { font-size: 17px; font-weight: 500; color: #5C3344; }
+    .cta-pill {
+      background: #FFFFFF;
+      border: 2px solid #C83E72;
+      border-radius: 999px;
+      padding: 12px 24px;
+      text-align: right;
+      box-shadow: 0 6px 16px rgba(107, 23, 55, 0.06);
+    }
+    .cta-pill .cta-title { font-size: 18px; font-weight: 700; color: #8F224B; display: block; }
+    .cta-pill .cta-sub { font-size: 15px; font-weight: 600; color: #C83E72; display: block; margin-top: 2px; }
+    .source-bar {
+      border-top: 1px solid rgba(107, 23, 55, 0.16);
+      padding-top: 10px;
+      font-size: 14.5px;
+      line-height: 1.35;
+      color: #5C3344;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .source-bar strong { color: #6B1737; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="frame-accent"></div>
+
+    <header class="header">
+      <div class="badges">
+        <span class="badge-onco">OncoUpdates · 06</span>
+        <span class="badge-cat">Prevención y Genética</span>
+      </div>
+      <div class="logo-wrap">
+        <img src="../../../assets/logo-cr.png" alt="Logo Dra. Cynthia Reyes" />
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Antecedentes familiares de cáncer de <span class="highlight">mama u ovario</span></h1>
+      <div class="hero-divider"></div>
+      <p>Conocer tu historia familiar permite diseñar estrategias personalizadas de vigilancia y prevención temprana.</p>
+    </section>
+
+    <section class="steps-3">
+      <article class="step-card">
+        <div class="step-badge">01</div>
+        <div class="step-content">
+          <h2>Reúne tu historial familiar</h2>
+          <p>Anota si madre, hermanas, tías o abuelas (por línea materna o paterna) tuvieron cáncer de mama, ovario, trompa o páncreas.</p>
+        </div>
+      </article>
+      <article class="step-card">
+        <div class="step-badge">02</div>
+        <div class="step-content">
+          <h2>Valora si eres candidata a asesoría genética</h2>
+          <p>Variantes hereditarias como BRCA1 y BRCA2 aumentan el riesgo, pero identificarlas a tiempo brinda opciones claras de cuidado.</p>
+        </div>
+      </article>
+      <article class="step-card">
+        <div class="step-badge">03</div>
+        <div class="step-content">
+          <h2>Define un plan de vigilancia a tu medida</h2>
+          <p>Según tu perfil de riesgo se ajustan la edad de inicio y el tipo de estudios preventivos para cuidarte de forma proactiva.</p>
+        </div>
+      </article>
+    </section>
+    
+    <section class="callout">
+      <div class="callout-badge">
+        <span class="big">BRCA</span>
+        <span class="small">1 y 2</span>
+      </div>
+      <div class="callout-text">
+        <h3>Información que empodera</h3>
+        <p>Saber si existe predisposición genética no es una sentencia: es una herramienta poderosa para prevenir y detectar a tiempo.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-main">
+        <div class="brand-info">
+          <span class="handle">@dracynthiareyes</span>
+          <span class="credentials">Dra. Cynthia Reyes López · Ginecología Oncológica · WTC CDMX y Consulta Virtual</span>
+        </div>
+        <div class="cta-pill">
+          <span class="cta-title">Agenda tu consulta</span>
+          <span class="cta-sub">Datos de contacto en la bio</span>
+        </div>
+      </div>
+      <div class="source-bar">
+        <span><strong>Fuente:</strong> Guías NCCN de Cáncer de Ovario (2027) y Guías NCCN de Cáncer de Mama (v3.2025).</span>
+        <span>Contenido educativo · No sustituye consulta médica</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

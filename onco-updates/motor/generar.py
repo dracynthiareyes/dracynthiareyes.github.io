@@ -5,17 +5,28 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import shutil
 import subprocess
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 MOTOR_DIR = Path(__file__).resolve().parent
 ONCO_DIR = MOTOR_DIR.parent
 REPO_ROOT = ONCO_DIR.parent
 HISTORIAL_PATH = ONCO_DIR / "historial.json"
+BANCO_PATH = ONCO_DIR / "banco_temas.json"
 ENTREGAS_DIR = ONCO_DIR / "entregas"
-CHROME_BIN = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CDMX_TZ = ZoneInfo("America/Mexico_City")
+CHROME_CANDIDATES = [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "google-chrome",
+    "google-chrome-stable",
+    "chromium",
+    "chromium-browser",
+]
 
 sys.path.insert(0, str(MOTOR_DIR))
 from paletas import CATEGORIAS, ORDEN_LAYOUTS, ORDEN_PALETAS, PALETAS  # noqa: E402
@@ -51,11 +62,25 @@ def proximas_fechas_lmv(desde: date | None = None, cantidad: int = 3) -> list[st
     return resultado
 
 
+def resolver_chrome() -> str:
+    env_chrome = os.environ.get("CHROME_BIN", "").strip()
+    if env_chrome and (Path(env_chrome).exists() or shutil.which(env_chrome)):
+        return env_chrome
+    for cand in CHROME_CANDIDATES:
+        if Path(cand).exists():
+            return cand
+        found = shutil.which(cand)
+        if found:
+            return found
+    raise FileNotFoundError(
+        "No se encontró Google Chrome ni Chromium. Define CHROME_BIN o instala google-chrome."
+    )
+
+
 def renderizar_png(html_path: Path, png_path: Path) -> None:
-    if not Path(CHROME_BIN).exists():
-        raise FileNotFoundError(f"No se encontró Google Chrome en: {CHROME_BIN}")
+    chrome_bin = resolver_chrome()
     cmd = [
-        CHROME_BIN,
+        chrome_bin,
         "--headless=new",
         "--disable-gpu",
         "--no-sandbox",
@@ -172,11 +197,78 @@ def main() -> None:
     p_fechas = sub.add_parser("proximas-fechas", help="Muestra próximos lunes/miércoles/viernes")
     p_fechas.add_argument("--cantidad", type=int, default=3)
 
+    p_lote = sub.add_parser(
+        "lote-semanal",
+        help="Genera las próximas N entregas automáticamente desde banco_temas.json",
+    )
+    p_lote.add_argument("--cantidad", type=int, default=3, help="Entregas a generar (default: 3)")
+    p_lote.add_argument("--banco", type=Path, default=BANCO_PATH, help="Ruta a banco_temas.json")
+    p_lote.add_argument("--sin-render", action="store_true", help="Solo HTML y caption.md")
+    p_lote.add_argument(
+        "--forzar",
+        action="store_true",
+        help="Generar aunque ya existan entregas pendientes programadas",
+    )
+
     args = parser.parse_args()
 
     if args.comando == "proximas-fechas":
         for f in proximas_fechas_lmv(cantidad=args.cantidad):
             print(f)
+        return
+
+    if args.comando == "lote-semanal":
+        historial = cargar_historial()
+        hoy_cdmx = datetime.now(CDMX_TZ).date()
+        pendientes = [
+            e
+            for e in historial["entregas"]
+            if e.get("estado") == "programada"
+            and e.get("fecha_programada")
+            and date.fromisoformat(e["fecha_programada"]) >= hoy_cdmx
+        ]
+        if len(pendientes) >= args.cantidad and not args.forzar:
+            print(
+                f"Ya hay {len(pendientes)} entrega(s) futura(s) programada(s). "
+                "Nada que generar (usa --forzar para agregar más)."
+            )
+            return
+
+        if not args.banco.exists():
+            raise FileNotFoundError(f"No existe el banco de temas: {args.banco}")
+
+        banco = json.loads(args.banco.read_text(encoding="utf-8"))
+        slugs_usados = {e["slug"] for e in historial["entregas"]}
+        disponibles = [t for t in banco if t["slug"] not in slugs_usados]
+        if not disponibles:
+            print("No quedan temas sin usar en banco_temas.json. Agrega nuevos temas al banco.")
+            return
+
+        fechas_existentes = [
+            date.fromisoformat(e["fecha_programada"])
+            for e in historial["entregas"]
+            if e.get("fecha_programada")
+        ]
+        base_fecha = max([hoy_cdmx] + fechas_existentes)
+        a_generar = min(args.cantidad, len(disponibles))
+        fechas = proximas_fechas_lmv(desde=base_fecha, cantidad=a_generar)
+
+        generados = []
+        for tema, fecha_prog in zip(disponibles[:a_generar], fechas):
+            spec = {**tema, "fecha_programada": fecha_prog}
+            reg = procesar_entrega(spec, historial, sin_render=args.sin_render)
+            generados.append(reg)
+            print(
+                f"[OK] OncoUpdates {reg['numero']:02d} ({reg['slug']}) | "
+                f"paleta={reg['paleta']} | layout={reg['layout']} | fecha={reg['fecha_programada']}"
+            )
+
+        guardar_historial(historial)
+        restantes = len(disponibles) - len(generados)
+        print(
+            f"Lote semanal generado ({len(generados)} entrega(s)). "
+            f"Temas restantes en banco_temas.json: {restantes}."
+        )
         return
 
     payload = json.loads(args.archivo_json.read_text(encoding="utf-8"))

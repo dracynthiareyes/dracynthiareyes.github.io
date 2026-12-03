@@ -58,6 +58,54 @@
       "estado": "publicada",
       "ig_media_id": "18361142449171241",
       "publicada_en": "2026-11-30T23:51:56.580200-06:00"
+    },
+    {
+      "numero": 4,
+      "slug": "endometrio-sangrado-posmenopausia",
+      "fecha_programada": "2026-12-02",
+      "categoria_id": 4,
+      "categoria_nombre": "Salud Endometrial",
+      "paleta": "lila_ciruela",
+      "layout": "checklist",
+      "titulo": "Sangrado después de la menopausia: señal clave",
+      "fuente": "Guías NCCN de Neoplasias Uterinas (2027) y ESMO Essentials in Gynaecological Tumours (2024).",
+      "imagen_relativa": "onco-updates/entregas/04-endometrio-sangrado-posmenopausia/oncoupdates-04-endometrio-sangrado-posmenopausia.jpg",
+      "caption_relativa": "onco-updates/entregas/04-endometrio-sangrado-posmenopausia/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
+    },
+    {
+      "numero": 5,
+      "slug": "vulva-cambios-piel",
+      "fecha_programada": "2026-12-04",
+      "categoria_id": 5,
+      "categoria_nombre": "Salud Vulvar y Vaginal",
+      "paleta": "marfil_dorado",
+      "layout": "grid_2x2",
+      "titulo": "Comezón persistente o cambios en la piel de la vulva",
+      "fuente": "Guías NCCN de Cáncer de Vulva (2026) y ESMO Essentials in Gynaecological Tumours (2024).",
+      "imagen_relativa": "onco-updates/entregas/05-vulva-cambios-piel/oncoupdates-05-vulva-cambios-piel.jpg",
+      "caption_relativa": "onco-updates/entregas/05-vulva-cambios-piel/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
+    },
+    {
+      "numero": 6,
+      "slug": "riesgo-hereditario-brca",
+      "fecha_programada": "2026-12-07",
+      "categoria_id": 6,
+      "categoria_nombre": "Prevención y Genética",
+      "paleta": "rosa_guinda",
+      "layout": "steps_3",
+      "titulo": "Antecedentes familiares de cáncer de mama u ovario",
+      "fuente": "Guías NCCN de Cáncer de Ovario (2027) y Guías NCCN de Cáncer de Mama (v3.2025).",
+      "imagen_relativa": "onco-updates/entregas/06-riesgo-hereditario-brca/oncoupdates-06-riesgo-hereditario-brca.jpg",
+      "caption_relativa": "onco-updates/entregas/06-riesgo-hereditario-brca/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
     }
   ]
 }

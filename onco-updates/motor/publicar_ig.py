@@ -104,6 +104,39 @@ def publicar_en_instagram(ig_user_id: str, token: str, image_url: str, caption: 
     return publicado["id"]
 
 
+def obtener_page_access_token(fb_page_id: str, user_token: str) -> str:
+    """Obtiene el Page Access Token de la Página de Facebook usando el token de usuario."""
+    resp = http_json(
+        f"{GRAPH_BASE}/{fb_page_id}?"
+        + urllib.parse.urlencode({"fields": "access_token", "access_token": user_token})
+    )
+    page_token = resp.get("access_token")
+    if not page_token:
+        raise RuntimeError(
+            "Meta no devolvió access_token para la Página. Verifica el permiso pages_manage_posts."
+        )
+    return page_token
+
+
+def publicar_en_facebook_page(
+    fb_page_id: str,
+    page_token: str,
+    image_url: str,
+    caption: str,
+) -> str:
+    """Publica la misma infografía y caption en la Página profesional de Facebook."""
+    publicado = http_json(
+        f"{GRAPH_BASE}/{fb_page_id}/photos",
+        data={
+            "url": image_url,
+            "caption": caption,
+            "published": "true",
+            "access_token": page_token,
+        },
+    )
+    return publicado.get("post_id") or publicado["id"]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Publicador Instagram Graph API para OncoUpdates")
     parser.add_argument("--fecha", help="Fecha YYYY-MM-DD (por defecto hoy en America/Mexico_City)")
@@ -147,12 +180,24 @@ def main() -> None:
     entrega["estado"] = "publicada"
     entrega["ig_media_id"] = media_id
     entrega["publicada_en"] = datetime.now(CDMX_TZ).isoformat()
+    print(f"[OK] Publicado en Instagram. media_id={media_id}")
+
+    fb_page_id = os.environ.get("FB_PAGE_ID", "").strip()
+    if fb_page_id:
+        try:
+            fb_page_token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()
+            if not fb_page_token:
+                fb_page_token = obtener_page_access_token(fb_page_id, token)
+            fb_post_id = publicar_en_facebook_page(fb_page_id, fb_page_token, image_url, caption)
+            entrega["fb_post_id"] = fb_post_id
+            print(f"[OK] Publicado en Página de Facebook. post_id={fb_post_id}")
+        except Exception as exc:
+            print(f"[AVISO] Instagram se publicó bien, pero falló Facebook Page: {exc}", file=sys.stderr)
 
     HISTORIAL_PATH.write_text(
         json.dumps(historial, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    print(f"[OK] Publicado en Instagram. media_id={media_id}")
 
 
 if __name__ == "__main__":
