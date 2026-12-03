@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>OncoUpdates 09 — Infección por VPH y el valor de la colposcopia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      font-family: "Avenir Next", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      background: #F8F4FC;
+      color: #4A2566;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      padding: 46px 58px 42px 58px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at 92% 8%, rgba(220, 198, 240, 0.55) 0%, rgba(248, 244, 252, 0) 44%),radial-gradient(circle at 8% 92%, rgba(124, 77, 158, 0.16) 0%, rgba(248, 244, 252, 0) 42%),linear-gradient(165deg, #FCF9FF 0%, #F8F4FC 55%, #EFE6F8 100%);
+    }
+    .frame-accent {
+      position: absolute;
+      inset: 22px;
+      border: 1.5px solid rgba(201, 154, 59, 0.30);
+      border-radius: 28px;
+      pointer-events: none;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+    .badges { display: flex; align-items: center; gap: 14px; }
+    .badge-onco {
+      background: linear-gradient(135deg, #4A2566 0%, #7C4D9E 100%);
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 11px 24px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(74, 37, 102, 0.22);
+    }
+    .badge-cat {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1.5px solid rgba(124, 77, 158, 0.28);
+      color: #5E3480;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 999px;
+    }
+    .logo-wrap {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 4px;
+      box-shadow: 0 8px 24px rgba(74, 37, 102, 0.06);
+      border: 1.5px solid #C99A3B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .hero { z-index: 2; }
+    .hero h1 {
+      font-family: "Georgia", "Palatino", serif;
+      font-size: 52px;
+      line-height: 1.12;
+      font-weight: 700;
+      color: #4A2566;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 .highlight { color: #7C4D9E; font-style: italic; }
+    .hero-divider {
+      width: 88px;
+      height: 4px;
+      background: linear-gradient(90deg, #C99A3B 0%, #7C4D9E 100%);
+      border-radius: 4px;
+      margin: 14px 0 12px 0;
+    }
+    .hero p {
+      font-size: 23px;
+      line-height: 1.38;
+      color: #5E3F78;
+      font-weight: 500;
+      max-width: 940px;
+    }
+
+    /* Layout 1: Grid 2x2 */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      z-index: 2;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(124, 77, 158, 0.18);
+      border-radius: 24px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 30px rgba(74, 37, 102, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: rgba(124, 77, 158, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-num {
+      font-family: "Georgia", serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: rgba(124, 77, 158, 0.28);
+    }
+    .card h2 { font-size: 24px; font-weight: 700; color: #4A2566; line-height: 1.22; }
+    .card p { font-size: 19px; line-height: 1.42; color: #5E3F78; }
+
+    /* Layout 2: 3 Steps */
+    .steps-3 {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 2;
+    }
+    .step-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(124, 77, 158, 0.18);
+      border-left: 6px solid #7C4D9E;
+      border-radius: 22px;
+      padding: 22px 28px;
+      box-shadow: 0 10px 26px rgba(74, 37, 102, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .step-badge {
+      flex-shrink: 0;
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #4A2566 0%, #7C4D9E 100%);
+      color: #FFFFFF;
+      font-family: "Georgia", serif;
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-content h2 { font-size: 25px; font-weight: 700; color: #4A2566; margin-bottom: 6px; }
+    .step-content p { font-size: 19.5px; line-height: 1.42; color: #5E3F78; }
+
+    /* Layout 3: Myth vs Reality */
+    .myth-reality {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 2;
+    }
+    .mr-row {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 16px;
+    }
+    .mr-box {
+      border-radius: 20px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 8px 22px rgba(74, 37, 102, 0.06);
+    }
+    .mr-myth {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px dashed rgba(124, 77, 158, 0.18);
+    }
+    .mr-fact {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #7C4D9E;
+    }
+    .mr-tag {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7C4D9E;
+    }
+    .mr-myth .mr-tag { color: #5E3F78; }
+    .mr-box p { font-size: 18.5px; line-height: 1.38; color: #4A2566; font-weight: 500; }
+
+    /* Layout 4: Checklist */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 2;
+    }
+    .check-item {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(124, 77, 158, 0.18);
+      border-radius: 20px;
+      padding: 18px 24px;
+      box-shadow: 0 8px 22px rgba(74, 37, 102, 0.06);
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .check-icon {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(124, 77, 158, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .check-text h2 { font-size: 22px; font-weight: 700; color: #4A2566; margin-bottom: 4px; }
+    .check-text p { font-size: 18.5px; line-height: 1.38; color: #5E3F78; }
+
+    /* Callout */
+    .callout {
+      background: linear-gradient(135deg, #4A2566 0%, #6D3D91 100%);
+      border-radius: 22px;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      z-index: 2;
+      box-shadow: 0 12px 28px rgba(74, 37, 102, 0.22);
+    }
+    .callout-badge {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid #C99A3B;
+      border-radius: 16px;
+      padding: 12px 18px;
+      text-align: center;
+      min-width: 112px;
+    }
+    .callout-badge .big {
+      display: block;
+      font-family: "Georgia", serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+    .callout-badge .small {
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #EFE6F8;
+      margin-top: 3px;
+    }
+    .callout-text h3 { font-size: 21px; font-weight: 700; color: #FFFFFF; margin-bottom: 4px; }
+    .callout-text p { font-size: 18px; line-height: 1.38; color: #EFE6F8; }
+
+    /* Footer */
+    .footer {
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+    }
+    .brand-info { display: flex; flex-direction: column; gap: 3px; }
+    .handle { font-size: 27px; font-weight: 700; color: #4A2566; letter-spacing: -0.01em; }
+    .credentials { font-size: 17px; font-weight: 500; color: #5E3F78; }
+    .cta-pill {
+      background: #FFFFFF;
+      border: 2px solid #7C4D9E;
+      border-radius: 999px;
+      padding: 12px 24px;
+      text-align: right;
+      box-shadow: 0 6px 16px rgba(74, 37, 102, 0.06);
+    }
+    .cta-pill .cta-title { font-size: 18px; font-weight: 700; color: #4A2566; display: block; }
+    .cta-pill .cta-sub { font-size: 15px; font-weight: 600; color: #7C4D9E; display: block; margin-top: 2px; }
+    .source-bar {
+      border-top: 1px solid rgba(74, 37, 102, 0.16);
+      padding-top: 10px;
+      font-size: 14.5px;
+      line-height: 1.35;
+      color: #5E3F78;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .source-bar strong { color: #4A2566; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="frame-accent"></div>
+
+    <header class="header">
+      <div class="badges">
+        <span class="badge-onco">OncoUpdates · 09</span>
+        <span class="badge-cat">Prevención Cervical</span>
+      </div>
+      <div class="logo-wrap">
+        <img src="../../../assets/logo-cr.png" alt="Logo Dra. Cynthia Reyes" />
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Infección por VPH y el valor de la <span class="highlight">colposcopia</span></h1>
+      <div class="hero-divider"></div>
+      <p>El VPH es muy frecuente; identificar infecciones persistentes permite tratar lesiones antes de que avancen.</p>
+    </section>
+
+    <section class="grid-2x2">
+      <article class="card">
+        <div class="card-top">
+          <div class="icon-box"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7C4D9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9.5 12.5l1.8 1.8 3.7-3.8"/></svg></div>
+          <span class="card-num">01</span>
+        </div>
+        <h2>Muchas infecciones se eliminan solas</h2>
+        <p>El sistema inmune aclara la mayoría de las infecciones transitorias por VPH sin dejar secuelas.</p>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <div class="icon-box"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7C4D9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <span class="card-num">02</span>
+        </div>
+        <h2>La persistencia es lo que vigilamos</h2>
+        <p>Cuando ciertos tipos de alto riesgo permanecen en el tiempo pueden originar lesiones premalignas.</p>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <div class="icon-box"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7C4D9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
+          <span class="card-num">03</span>
+        </div>
+        <h2>Colposcopia: visión de precisión</h2>
+        <p>Permite examinar el cuello uterino con aumento y distinguir tejido sano de zonas que requieren biopsia.</p>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <div class="icon-box"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7C4D9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
+          <span class="card-num">04</span>
+        </div>
+        <h2>Seguimiento sin alarmismo</h2>
+        <p>No todas las lesiones requieren cirugía; muchas solo necesitan vigilancia periódica estructurada.</p>
+      </article>
+    </section>
+    
+    <section class="callout">
+      <div class="callout-badge">
+        <span class="big">VPH</span>
+        <span class="small">Prevención</span>
+      </div>
+      <div class="callout-text">
+        <h3>Tamizaje periódico + vacunación</h3>
+        <p>Combinar pruebas de detección oportuna, colposcopia cuando está indicada y seguimiento médico previene la mayoría de los casos.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-main">
+        <div class="brand-info">
+          <span class="handle">@dracynthiareyes</span>
+          <span class="credentials">Dra. Cynthia Reyes López · Ginecología Oncológica · WTC CDMX y Consulta Virtual</span>
+        </div>
+        <div class="cta-pill">
+          <span class="cta-title">Agenda tu consulta</span>
+          <span class="cta-sub">Datos de contacto en la bio</span>
+        </div>
+      </div>
+      <div class="source-bar">
+        <span><strong>Fuente:</strong> ESMO Essentials in Gynaecological Tumours (2024) y Atlas de Oncología Ginecológica (UNAM).</span>
+        <span>Contenido educativo · No sustituye consulta médica</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

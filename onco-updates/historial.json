@@ -106,6 +106,54 @@
       "estado": "programada",
       "ig_media_id": null,
       "publicada_en": null
+    },
+    {
+      "numero": 7,
+      "slug": "valor-ginecologa-oncologa",
+      "fecha_programada": "2026-12-09",
+      "categoria_id": 7,
+      "categoria_nombre": "Atención Especializada",
+      "paleta": "azul_clinico",
+      "layout": "myth_reality",
+      "titulo": "¿Cuándo acudir con una ginecóloga oncóloga?",
+      "fuente": "Guías NCCN (2025–2027) y ESMO Essentials in Gynaecological Tumours (2024).",
+      "imagen_relativa": "onco-updates/entregas/07-valor-ginecologa-oncologa/oncoupdates-07-valor-ginecologa-oncologa.jpg",
+      "caption_relativa": "onco-updates/entregas/07-valor-ginecologa-oncologa/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
+    },
+    {
+      "numero": 8,
+      "slug": "mama-biopsia-clasificacion",
+      "fecha_programada": "2026-12-11",
+      "categoria_id": 1,
+      "categoria_nombre": "Patología Mamaria",
+      "paleta": "blanco_rosa",
+      "layout": "checklist",
+      "titulo": "¿Por qué es clave la biopsia antes de operar la mama?",
+      "fuente": "Clasificación OMS de Tumores de Mama y Guías NCCN de Cáncer de Mama (v3.2025).",
+      "imagen_relativa": "onco-updates/entregas/08-mama-biopsia-clasificacion/oncoupdates-08-mama-biopsia-clasificacion.jpg",
+      "caption_relativa": "onco-updates/entregas/08-mama-biopsia-clasificacion/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
+    },
+    {
+      "numero": 9,
+      "slug": "vph-colposcopia-lesiones",
+      "fecha_programada": "2026-12-14",
+      "categoria_id": 2,
+      "categoria_nombre": "Prevención Cervical",
+      "paleta": "lila_ciruela",
+      "layout": "grid_2x2",
+      "titulo": "Infección por VPH y el valor de la colposcopia",
+      "fuente": "ESMO Essentials in Gynaecological Tumours (2024) y Atlas de Oncología Ginecológica (UNAM).",
+      "imagen_relativa": "onco-updates/entregas/09-vph-colposcopia-lesiones/oncoupdates-09-vph-colposcopia-lesiones.jpg",
+      "caption_relativa": "onco-updates/entregas/09-vph-colposcopia-lesiones/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
     }
   ]
 }
