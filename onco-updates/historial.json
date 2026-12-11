@@ -159,6 +159,54 @@
       "estado": "programada",
       "ig_media_id": null,
       "publicada_en": null
+    },
+    {
+      "numero": 10,
+      "slug": "ovario-quiste-valoracion",
+      "fecha_programada": "2026-12-16",
+      "categoria_id": 3,
+      "categoria_nombre": "Salud Ovárica",
+      "paleta": "marfil_dorado",
+      "layout": "steps_3",
+      "titulo": "Quistes ováricos: cuándo requieren valoración oncológica",
+      "fuente": "Guías NCCN de Cáncer de Ovario (2027) y ESMO Essentials in Gynaecological Tumours (2024).",
+      "imagen_relativa": "onco-updates/entregas/10-ovario-quiste-valoracion/oncoupdates-10-ovario-quiste-valoracion.jpg",
+      "caption_relativa": "onco-updates/entregas/10-ovario-quiste-valoracion/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
+    },
+    {
+      "numero": 11,
+      "slug": "endometrio-minima-invasion",
+      "fecha_programada": "2026-12-18",
+      "categoria_id": 4,
+      "categoria_nombre": "Salud Endometrial",
+      "paleta": "rosa_guinda",
+      "layout": "myth_reality",
+      "titulo": "Cirugía de mínima invasión en ginecología oncológica",
+      "fuente": "Guías NCCN de Neoplasias Uterinas (2027) y ESMO Essentials in Gynaecological Tumours (2024).",
+      "imagen_relativa": "onco-updates/entregas/11-endometrio-minima-invasion/oncoupdates-11-endometrio-minima-invasion.jpg",
+      "caption_relativa": "onco-updates/entregas/11-endometrio-minima-invasion/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
+    },
+    {
+      "numero": 12,
+      "slug": "vagina-factores-modificables",
+      "fecha_programada": "2026-12-21",
+      "categoria_id": 5,
+      "categoria_nombre": "Salud Vulvar y Vaginal",
+      "paleta": "azul_clinico",
+      "layout": "checklist",
+      "titulo": "Cuidado del tracto genital inferior y factores modificables",
+      "fuente": "Guías NCCN de Cáncer de Vagina (2027) y ESMO Essentials in Gynaecological Tumours (2024).",
+      "imagen_relativa": "onco-updates/entregas/12-vagina-factores-modificables/oncoupdates-12-vagina-factores-modificables.jpg",
+      "caption_relativa": "onco-updates/entregas/12-vagina-factores-modificables/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
     }
   ]
 }
