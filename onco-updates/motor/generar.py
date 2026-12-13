@@ -205,6 +205,17 @@ def main() -> None:
     p_lote.add_argument("--banco", type=Path, default=BANCO_PATH, help="Ruta a banco_temas.json")
     p_lote.add_argument("--sin-render", action="store_true", help="Solo HTML y caption.md")
     p_lote.add_argument(
+        "--sin-recarga",
+        action="store_true",
+        help="No llamar a Gemini aunque se agoten los temas de banco_temas.json",
+    )
+    p_lote.add_argument(
+        "--recarga-cantidad",
+        type=int,
+        default=12,
+        help="Cantidad de temas nuevos a generar con Gemini al recargar el banco (default: 12)",
+    )
+    p_lote.add_argument(
         "--forzar",
         action="store_true",
         help="Generar aunque ya existan entregas pendientes programadas",
@@ -240,6 +251,28 @@ def main() -> None:
         banco = json.loads(args.banco.read_text(encoding="utf-8"))
         slugs_usados = {e["slug"] for e in historial["entregas"]}
         disponibles = [t for t in banco if t["slug"] not in slugs_usados]
+        if len(disponibles) < args.cantidad and not args.sin_recarga:
+            if os.environ.get("GEMINI_API_KEY", "").strip():
+                from recargar_banco import recargar_banco_con_gemini
+
+                print(
+                    f"Quedan solo {len(disponibles)} tema(s) disponibles en {args.banco.name}. "
+                    f"Recargando automáticamente +{args.recarga_cantidad} temas con Gemini..."
+                )
+                nuevos = recargar_banco_con_gemini(
+                    cantidad=args.recarga_cantidad,
+                    banco_path=args.banco,
+                    historial_path=HISTORIAL_PATH,
+                )
+                print(f"[OK] Banco recargado automáticamente con {len(nuevos)} tema(s) nuevos.")
+                banco = json.loads(args.banco.read_text(encoding="utf-8"))
+                disponibles = [t for t in banco if t["slug"] not in slugs_usados]
+            else:
+                print(
+                    f"[AVISO] Solo quedan {len(disponibles)} tema(s) y no está configurada GEMINI_API_KEY "
+                    "para recarga automática."
+                )
+
         if not disponibles:
             print("No quedan temas sin usar en banco_temas.json. Agrega nuevos temas al banco.")
             return
