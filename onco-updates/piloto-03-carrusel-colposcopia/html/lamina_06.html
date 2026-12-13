@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #FAF7EE;
+      font-family: "Avenir Next", -apple-system, "Helvetica Neue", Arial, sans-serif;
+      color: #4D1329;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      background: #FAF7EE;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 58px 76px 52px 76px;
+    }
+    .frame {
+      position: absolute;
+      inset: 26px;
+      border: 1.5px solid rgba(201, 154, 59, 0.34);
+      border-radius: 30px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+    .series-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.2px solid rgba(107, 23, 55, 0.18);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #6B1737;
+    }
+    .series-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #C99A3B;
+    }
+    .progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .slide-num {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #6A364B;
+    }
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(107, 23, 55, 0.20);
+    }
+    .dot.active {
+      width: 24px;
+      background: #C83E72;
+    }
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+      padding-top: 12px;
+    }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 3px;
+      border: 1.5px solid #C99A3B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(107, 23, 55, 0.10);
+    }
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .handle {
+      font-size: 21px;
+      font-weight: 600;
+      color: #6B1737;
+      letter-spacing: 0.01em;
+    }
+    .swipe-cue {
+      font-size: 19px;
+      font-weight: 600;
+      color: #6A364B;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .serif {
+      font-family: "Georgia", "Palatino", serif;
+    }
+    .art-soft {
+      display: block;
+      -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 76%, transparent 100%);
+      mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 76%, transparent 100%);
+    }
+    
+    
+    .s6-bubble {
+      position: relative;
+      background: linear-gradient(135deg, #6B1737 0%, #8C214A 100%);
+      color: #FCF9F4;
+      border-radius: 28px;
+      padding: 32px 40px;
+      max-width: 860px;
+      text-align: center;
+      font-size: 28px;
+      line-height: 1.42;
+      font-weight: 500;
+      box-shadow: 0 14px 32px rgba(107, 23, 55, 0.16);
+      margin-bottom: 18px;
+    }
+    .s6-bubble strong {
+      color: #F8D9E6;
+      font-weight: 700;
+    }
+    .s6-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 18px 18px 0 18px;
+      border-style: solid;
+      border-color: #7E1D43 transparent transparent transparent;
+    }
+    .s6-art {
+      width: 470px;
+      height: 470px;
+      object-fit: contain;
+      margin: 4px 0 12px 0;
+    }
+    .s6-cta {
+      width: 100%;
+      max-width: 890px;
+      background: #FFFFFF;
+      border: 2px solid #C83E72;
+      border-radius: 24px;
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 10px 26px rgba(107, 23, 55, 0.07);
+    }
+    .s6-cta-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .s6-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 4px;
+      border: 2px solid #C99A3B;
+      flex-shrink: 0;
+    }
+    .s6-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .s6-cta-title {
+      font-size: 23px;
+      font-weight: 700;
+      color: #6B1737;
+      margin-bottom: 5px;
+      white-space: nowrap;
+    }
+    .s6-cta-sub {
+      font-size: 18.5px;
+      color: #6A364B;
+      line-height: 1.36;
+    }
+    .s6-cta-handle {
+      font-size: 19px;
+      font-weight: 700;
+      color: #C83E72;
+      background: #FDF4F7;
+      border: 1.2px solid rgba(200, 62, 114, 0.28);
+      padding: 9px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .s6-footer {
+      text-align: center;
+      padding-top: 14px;
+      border-top: 1px solid rgba(107, 23, 55, 0.14);
+      font-size: 16.5px;
+      line-height: 1.4;
+      color: #7A4F60;
+      z-index: 2;
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="frame"></div>
+    <header class="topbar">
+      <div class="series-pill"><span class="series-dot"></span>OncoUpdates · Prevención Cervical</div>
+      <div class="progress">
+        <span class="slide-num">06 / 06</span>
+        <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot active"></span></div>
+      </div>
+    </header>
+    <main class="content">
+      
+      <div class="s6-bubble">
+        «Un diagnóstico claro a tiempo te da <strong>tranquilidad y opciones seguras</strong>. Estoy aquí para resolver tus dudas y acompañarte.»
+      </div>
+      <img class="art-soft s6-art" src="file:///Users/arturogardunomagana/Documents/antigravity/sitio-dra-cynthia/onco-updates/piloto-03-carrusel-colposcopia/img/slide6_doctora.jpg" alt="Dra. Cynthia Reyes López" />
+      <div class="s6-cta">
+        <div class="s6-cta-left">
+          <div class="s6-logo"><img src="file:///Users/arturogardunomagana/Documents/antigravity/sitio-dra-cynthia/assets/logo-cr.png" alt="Logo CR"></div>
+          <div>
+            <div class="s6-cta-title">Agenda tu consulta · Datos de contacto en la bio</div>
+            <div class="s6-cta-sub">Dra. Cynthia Reyes López · Ginecología Oncológica (CONACEM)<br>WTC CDMX y Consulta Virtual</div>
+          </div>
+        </div>
+        <div class="s6-cta-handle">@dracynthiareyes</div>
+      </div>
+    
+    </main>
+    
+    <footer class="s6-footer">
+      <strong>Fuente clínica:</strong> ESMO Essentials in Gynaecological Tumours (2024) y Atlas de Oncología Ginecológica (UNAM).<br>
+      Contenido educativo · No sustituye una consulta médica personalizada.
+    </footer>
+    
+  </div>
+</body>
+</html>
