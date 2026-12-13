@@ -68,7 +68,7 @@ Si en el futuro deseas habilitar un botón complementario con **Citas de Google 
 ## Pendientes posteriores a la publicación
 
 - [ ] **Google Business Profile (Google Maps):** Dar de alta y verificar el consultorio en WTC CDMX (Montecito 38, Piso 34, Consultorio 28) enlazando el sitio web y WhatsApp (`55 8006 5948`).
-- [ ] **Dominio propio:** Adquirir un dominio (ej. `dracynthiareyes.com` o `.mx`) y conectarlo a GitHub Pages (*Settings → Pages → Custom domain*).
+- [x] **Dominio propio:** Adquirido `dracynthiareyes.com` en GoDaddy y conectado con HTTPS activo en GitHub Pages.
 - [ ] **Google Search Console:** Registrar el sitio y enviar `sitemap.xml` para acelerar la indexación en Google.
 - [ ] **Google Calendar (opcional):** Pegar la URL de *Appointment Schedules* en `CONFIG.googleCalendarUrl` dentro de `js/app.js`.
 - [ ] **Aseguradoras (futuro):** Agregar bloque de seguros/reembolso cuando se defina.

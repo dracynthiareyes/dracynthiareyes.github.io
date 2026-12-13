@@ -9,7 +9,7 @@ Instrucciones y contexto operativo para agentes de IA que trabajen en este repos
 - **Especialista:** Dra. Cynthia Reyes López — Ginecología, Obstetricia y Ginecología Oncológica (certificada por CONACEM).
 - **Consultorio:** World Trade Center Ciudad de México (Piso 34, Consultorio 28) y modalidad de Consulta Virtual.
 - **Instagram:** `@dracynthiareyes`
-- **Sitio web:** `index.html` (publicado en GitHub Pages: `https://dracynthiareyes.github.io/`).
+- **Sitio web:** `index.html` (publicado en GitHub Pages: `https://dracynthiareyes.com/`).
 - **Archivos clave del repositorio:**
   - `index.html` — Sitio web oficial y fuente de verdad de colores, credenciales y datos de contacto.
   - `data/tarjetas.json` — Resumen curado de temas oncológicos ginecológicos con sus fuentes clínicas exactas (sí está en GitHub).
