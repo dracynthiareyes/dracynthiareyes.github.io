@@ -1,0 +1,19 @@
+{
+  "configuracion": {
+    "cuenta_ig": "@dracynthiareyes",
+    "base_url_pages": "https://dracynthiareyes.com",
+    "dias_publicacion": [
+      "martes",
+      "jueves"
+    ],
+    "hora_cdmx": "09:17",
+    "zona_horaria": "America/Mexico_City",
+    "orden_cola": "mas_reciente_primero",
+    "redes": [
+      "instagram",
+      "facebook"
+    ],
+    "modelo_ia": "gemini-4-hydrogen"
+  },
+  "publicaciones": []
+}

@@ -15,7 +15,9 @@ Instrucciones y contexto operativo para agentes de IA que trabajen en este repos
   - `data/tarjetas.json` — Resumen curado de temas oncológicos ginecológicos con sus fuentes clínicas exactas (sí está en GitHub).
   - `assets/logo-cr.png` — Monograma oficial (usado en las infografías).
   - `onco-updates/` — Motor (`motor/`), `historial.json`, pilotos (`piloto-01-*`, `piloto-02-*`) y entregas (`entregas/`) de la serie **OncoUpdates**.
-  - `.github/workflows/oncoupdates-publish.yml` — Workflow de GitHub Actions para publicación automática en Instagram (`IG_USER_ID` e `IG_ACCESS_TOKEN` en GitHub Secrets).
+  - `fotos-profesionales/` — Automatización de fotos profesionales desde Google Drive (`motor/publicar_foto.py`, `historial.json`, `CONFIGURACION.md`, `publicadas/`) para **martes y jueves a las 09:17 AM CDMX** en Instagram y Facebook usando Gemini Vision (`gemini-4-hydrogen`).
+  - `.github/workflows/oncoupdates-publish.yml` — Workflow de GitHub Actions para publicación automática de **OncoUpdates** (lunes, miércoles y viernes).
+  - `.github/workflows/fotos-profesionales-publish.yml` — Workflow de GitHub Actions para publicación automática de **Fotos Profesionales** desde Google Drive (martes y jueves, LIFO: foto más reciente primero).
   - `docs/` y `manuales/` — **Carpetas locales excluidas en `.gitignore`** (NO subir a GitHub). Contienen constancias/CV (`docs/`) y guías clínicas PDF como NCCN 2025–2027, ESMO 2024, OMS y Atlas UNAM (`manuales/`).
 
 ---
