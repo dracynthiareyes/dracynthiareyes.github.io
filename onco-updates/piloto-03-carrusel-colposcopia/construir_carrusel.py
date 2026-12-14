@@ -611,10 +611,10 @@ def build_slides() -> list[tuple[str, str]]:
       border-color: #7E1D43 transparent transparent transparent;
     }
     .s6-art {
-      width: 470px;
-      height: 470px;
+      width: 455px;
+      height: 455px;
       object-fit: contain;
-      margin: 4px 0 12px 0;
+      margin: 2px 0 10px 0;
     }
     .s6-cta {
       width: 100%;
@@ -672,13 +672,26 @@ def build_slides() -> list[tuple[str, str]]:
       white-space: nowrap;
     }
     .s6-footer {
+      background: rgba(107, 23, 55, 0.045);
+      border: 1px solid rgba(107, 23, 55, 0.14);
+      border-radius: 16px;
+      padding: 14px 22px;
       text-align: center;
-      padding-top: 14px;
-      border-top: 1px solid rgba(107, 23, 55, 0.14);
-      font-size: 16.5px;
-      line-height: 1.4;
-      color: #7A4F60;
+      font-size: 17.5px;
+      line-height: 1.42;
+      color: #542236;
       z-index: 2;
+      margin-top: 12px;
+    }
+    .s6-footer strong {
+      color: #6B1737;
+      font-weight: 700;
+    }
+    .s6-disclaimer {
+      display: block;
+      margin-top: 4px;
+      font-size: 15.5px;
+      color: #7A4F60;
     }
     """
     s6_body = f"""
@@ -699,11 +712,11 @@ def build_slides() -> list[tuple[str, str]]:
     """
     s6_footer = """
     <footer class="s6-footer">
-      <strong>Fuente clínica:</strong> ESMO Essentials in Gynaecological Tumours (2024) y Atlas de Oncología Ginecológica (UNAM).<br>
-      Contenido educativo · No sustituye una consulta médica personalizada.
+      <strong>Fuentes clínicas:</strong> ESMO Essentials in Gynaecological Tumours (2024) · Atlas de Oncología Ginecológica (UNAM).
+      <span class="s6-disclaimer">Contenido educativo · No sustituye una consulta médica personalizada.</span>
     </footer>
     """
-    slides.append(("lamina_06", _wrap_slide(6, "#FAF7EE", s6_css, s6_body, custom_footer=s6_footer)))
+    slides.append(("lamina_06", _wrap_slide(6, "#FCF9F0", s6_css, s6_body, custom_footer=s6_footer)))
 
     return slides
 

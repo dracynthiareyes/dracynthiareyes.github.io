@@ -66,6 +66,22 @@ def seleccionar_entrega(historial: dict, fecha_obj: str, numero: int | None) -> 
     return None
 
 
+def _esperar_contenedor_ig(creation_id: str, token: str) -> None:
+    """Espera a que Meta procese un contenedor de medios de Instagram."""
+    for _ in range(15):
+        estado = http_json(
+            f"{GRAPH_BASE}/{creation_id}?"
+            + urllib.parse.urlencode({"fields": "status_code", "access_token": token})
+        )
+        code = estado.get("status_code")
+        if code == "FINISHED":
+            return
+        if code == "ERROR":
+            raise RuntimeError(f"Meta reportó error procesando el contenedor {creation_id}: {estado}")
+        time.sleep(3)
+    raise TimeoutError(f"Tiempo agotado esperando procesamiento de {creation_id}")
+
+
 def publicar_en_instagram(ig_user_id: str, token: str, image_url: str, caption: str) -> str:
     # 1. Crear contenedor de medios
     creacion = http_json(
@@ -79,25 +95,57 @@ def publicar_en_instagram(ig_user_id: str, token: str, image_url: str, caption: 
     creation_id = creacion["id"]
 
     # 2. Esperar a que Meta procese la imagen
-    for _ in range(12):
-        estado = http_json(
-            f"{GRAPH_BASE}/{creation_id}?"
-            + urllib.parse.urlencode({"fields": "status_code", "access_token": token})
-        )
-        code = estado.get("status_code")
-        if code == "FINISHED":
-            break
-        if code == "ERROR":
-            raise RuntimeError(f"Meta reportó error procesando el contenedor {creation_id}: {estado}")
-        time.sleep(3)
-    else:
-        raise TimeoutError(f"Tiempo agotado esperando procesamiento de {creation_id}")
+    _esperar_contenedor_ig(creation_id, token)
 
     # 3. Publicar contenedor
     publicado = http_json(
         f"{GRAPH_BASE}/{ig_user_id}/media_publish",
         data={
             "creation_id": creation_id,
+            "access_token": token,
+        },
+    )
+    return publicado["id"]
+
+
+def publicar_carrusel_en_instagram(
+    ig_user_id: str,
+    token: str,
+    image_urls: list[str],
+    caption: str,
+) -> str:
+    """Publica un carrusel nativo (2-10 imágenes JPEG en orden exacto) en Instagram."""
+    children_ids: list[str] = []
+    for idx, url in enumerate(image_urls, start=1):
+        hijo = http_json(
+            f"{GRAPH_BASE}/{ig_user_id}/media",
+            data={
+                "image_url": url,
+                "is_carousel_item": "true",
+                "access_token": token,
+            },
+        )
+        child_id = hijo["id"]
+        _esperar_contenedor_ig(child_id, token)
+        children_ids.append(child_id)
+        print(f"  [IG] Lámina {idx}/{len(image_urls)} lista (container={child_id})")
+
+    padre = http_json(
+        f"{GRAPH_BASE}/{ig_user_id}/media",
+        data={
+            "media_type": "CAROUSEL",
+            "children": ",".join(children_ids),
+            "caption": caption,
+            "access_token": token,
+        },
+    )
+    parent_id = padre["id"]
+    _esperar_contenedor_ig(parent_id, token)
+
+    publicado = http_json(
+        f"{GRAPH_BASE}/{ig_user_id}/media_publish",
+        data={
+            "creation_id": parent_id,
             "access_token": token,
         },
     )
@@ -137,6 +185,34 @@ def publicar_en_facebook_page(
     return publicado.get("post_id") or publicado["id"]
 
 
+def publicar_multifoto_en_facebook_page(
+    fb_page_id: str,
+    page_token: str,
+    image_urls: list[str],
+    caption: str,
+) -> str:
+    """Publica varias fotos ordenadas (attached_media[0..N]) en la Página de Facebook."""
+    payload: dict[str, str] = {
+        "message": caption,
+        "access_token": page_token,
+    }
+    for idx, url in enumerate(image_urls):
+        subida = http_json(
+            f"{GRAPH_BASE}/{fb_page_id}/photos",
+            data={
+                "url": url,
+                "published": "false",
+                "access_token": page_token,
+            },
+        )
+        media_fbid = subida["id"]
+        payload[f"attached_media[{idx}]"] = json.dumps({"media_fbid": media_fbid})
+        print(f"  [FB] Lámina {idx + 1}/{len(image_urls)} cargada (media_fbid={media_fbid})")
+
+    publicado = http_json(f"{GRAPH_BASE}/{fb_page_id}/feed", data=payload)
+    return publicado["id"]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Publicador Instagram Graph API para OncoUpdates")
     parser.add_argument("--fecha", help="Fecha YYYY-MM-DD (por defecto hoy en America/Mexico_City)")
@@ -155,12 +231,24 @@ def main() -> None:
         return
 
     base_url = historial["configuracion"]["base_url_pages"].rstrip("/")
-    image_url = f"{base_url}/{entrega['imagen_relativa']}"
+    imagenes_relativas = entrega.get("imagenes_relativas")
+    es_carrusel = isinstance(imagenes_relativas, list) and len(imagenes_relativas) >= 2
+    if es_carrusel:
+        image_urls = [f"{base_url}/{rel}" for rel in imagenes_relativas]
+    else:
+        image_urls = [f"{base_url}/{entrega['imagen_relativa']}"]
+
     caption_path = REPO_ROOT / entrega["caption_relativa"]
     caption = caption_path.read_text(encoding="utf-8").strip()
 
     print(f"Entrega seleccionada: OncoUpdates {entrega['numero']:02d} — {entrega['titulo']}")
-    print(f"Imagen pública: {image_url}")
+    if es_carrusel:
+        print(f"Formato: Carrusel ({len(image_urls)} láminas)")
+        for idx, url in enumerate(image_urls, start=1):
+            print(f"  Lámina {idx:02d}: {url}")
+    else:
+        print(f"Formato: Infografía clásica (1 imagen)")
+        print(f"Imagen pública: {image_urls[0]}")
 
     if args.dry_run:
         print("[DRY-RUN] Caption listo:")
@@ -177,11 +265,15 @@ def main() -> None:
         if not fb_page_id or not token:
             print("Faltan variables de entorno FB_PAGE_ID o IG_ACCESS_TOKEN.", file=sys.stderr)
             sys.exit(1)
-        verificar_url_publica(image_url)
+        for url in image_urls:
+            verificar_url_publica(url)
         fb_page_token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()
         if not fb_page_token:
             fb_page_token = obtener_page_access_token(fb_page_id, token)
-        fb_post_id = publicar_en_facebook_page(fb_page_id, fb_page_token, image_url, caption)
+        if es_carrusel:
+            fb_post_id = publicar_multifoto_en_facebook_page(fb_page_id, fb_page_token, image_urls, caption)
+        else:
+            fb_post_id = publicar_en_facebook_page(fb_page_id, fb_page_token, image_urls[0], caption)
         entrega["fb_post_id"] = fb_post_id
         HISTORIAL_PATH.write_text(
             json.dumps(historial, indent=2, ensure_ascii=False) + "\n",
@@ -194,8 +286,12 @@ def main() -> None:
         print("Faltan variables de entorno IG_USER_ID o IG_ACCESS_TOKEN.", file=sys.stderr)
         sys.exit(1)
 
-    verificar_url_publica(image_url)
-    media_id = publicar_en_instagram(ig_user_id, token, image_url, caption)
+    for url in image_urls:
+        verificar_url_publica(url)
+    if es_carrusel:
+        media_id = publicar_carrusel_en_instagram(ig_user_id, token, image_urls, caption)
+    else:
+        media_id = publicar_en_instagram(ig_user_id, token, image_urls[0], caption)
 
     entrega["estado"] = "publicada"
     entrega["ig_media_id"] = media_id
@@ -207,7 +303,10 @@ def main() -> None:
             fb_page_token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()
             if not fb_page_token:
                 fb_page_token = obtener_page_access_token(fb_page_id, token)
-            fb_post_id = publicar_en_facebook_page(fb_page_id, fb_page_token, image_url, caption)
+            if es_carrusel:
+                fb_post_id = publicar_multifoto_en_facebook_page(fb_page_id, fb_page_token, image_urls, caption)
+            else:
+                fb_post_id = publicar_en_facebook_page(fb_page_id, fb_page_token, image_urls[0], caption)
             entrega["fb_post_id"] = fb_post_id
             print(f"[OK] Publicado en Página de Facebook. post_id={fb_post_id}")
         except Exception as exc:
