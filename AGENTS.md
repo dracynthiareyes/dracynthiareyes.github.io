@@ -14,7 +14,7 @@ Instrucciones y contexto operativo para agentes de IA que trabajen en este repos
   - `index.html` — Sitio web oficial y fuente de verdad de colores, credenciales y datos de contacto.
   - `data/tarjetas.json` — Resumen curado de temas oncológicos ginecológicos con sus fuentes clínicas exactas (sí está en GitHub).
   - `assets/logo-cr.png` — Monograma oficial (usado en las infografías).
-  - `onco-updates/` — Motor (`motor/`), `historial.json`, pilotos (`piloto-01-*`, `piloto-02-*`) y entregas (`entregas/`) de la serie **OncoUpdates**.
+  - `onco-updates/` — Motor (`motor/`: `generar.py`, `plantillas.py`, `paletas.py`, `carrusel.py`, `publicar_ig.py`, `recargar_banco.py`, `assets/dra_cynthia_avatar.jpg`), `historial.json`, `banco_temas.json`, pilotos (`piloto-01-*`, `piloto-02-*`, `piloto-03-carrusel-colposcopia`) y entregas (`entregas/`) de la serie **OncoUpdates**.
   - `fotos-profesionales/` — Automatización de fotos profesionales desde Google Drive (`motor/publicar_foto.py`, `historial.json`, `CONFIGURACION.md`, `publicadas/`) para **martes y jueves a las 09:17 AM CDMX** en Instagram y Facebook usando Gemini Vision (`gemini-4-hydrogen`).
   - `.github/workflows/oncoupdates-publish.yml` — Workflow de GitHub Actions para publicación automática de **OncoUpdates** (lunes, miércoles y viernes).
   - `.github/workflows/fotos-profesionales-publish.yml` — Workflow de GitHub Actions para publicación automática de **Fotos Profesionales** desde Google Drive (martes y jueves, LIFO: foto más reciente primero).
@@ -47,17 +47,31 @@ Nunca repetir la misma paleta en dos publicaciones consecutivas. Rotar entre est
 4. **Lila & Ciruela:** fondo `#F8F4FC`, acento `#7C4D9E`, oscuro `#4A2566`, detalles dorados `#C99A3B`.
 5. **Marfil / Crema & Guinda Dorado:** fondo `#FCF9F4`, acento `#A87B32`, oscuro `#6B1737`.
 
-Alternar también las estructuras visuales (cuadrícula 2×2, lista vertical de 3 pasos, mito vs. realidad, checklist) para dar dinamismo al feed.
+### Formatos disponibles (coexistentes)
+El motor soporta **dos formatos sin sobrescribirse entre sí** (controlados por `imagen_relativa` vs. `imagenes_relativas` en `onco-updates/historial.json` y detectados automáticamente por `onco-updates/motor/publicar_ig.py`):
 
-### Requisitos obligatorios en cada infografía
-- **Formato:** PNG `1080×1350 px` (relación 4:5 ideal para feed de Instagram).
+1. **Infografía clásica (1 imagen · `onco-updates/motor/plantillas.py`):**
+   - Alternar estructuras visuales (`grid_2x2`, `steps_3`, `myth_reality`, `checklist`).
+2. **Carrusel narrativo editorial (6 láminas · `onco-updates/motor/carrusel.py`):**
+   - Estilo de ilustración editorial limpia con trazos en tinta del color oscuro de la paleta (nunca negro duro), rellenos mate suaves, acentos dorados (`#C99A3B`) y fondo plano empatado al píxel con cada ilustración.
+   - **Estructura narrativa de 6 láminas:**
+     1. Gancho empático (pregunta cercana + reacción en letra manuscrita + ilustración de paciente).
+     2. Definición sencilla + diagrama médico/anatómico amigable y no intimidante.
+     3. Cómo funciona / beneficios (motivo circular editorial + 3 pasos numerados).
+     4. Pausa tipográfica sobre fondo oscuro de la paleta (*pattern interrupt*).
+     5. Claridad clínica e indicaciones (respuesta directa + 3 viñetas + nota empática).
+     6. Cierre de autoridad con el **avatar ilustrado maestro de la Dra. Cynthia** (`onco-updates/motor/assets/dra_cynthia_avatar.jpg`, con sus rasgos y lentes carey) + globo de diálogo + CTA + **bloque destacado de fuentes clínicas** y aviso educativo.
+   - **Publicación automática:** En Instagram se publica como carrusel nativo (`media_type=CAROUSEL`) y en Página de Facebook como publicación multi-foto ordenada (`attached_media[0..5]`), respetando siempre el orden `01 → 06`.
+
+### Requisitos obligatorios en cada entrega visual
+- **Formato de salida:** `1080×1350 px` (relación 4:5 ideal para feed de Instagram), exportado a **JPEG (`.jpg`)** para compatibilidad directa con Instagram Graph API.
 - **Elementos fijos:**
   - Etiqueta `OncoUpdates · XX` + categoría del tema.
   - Logo circular `assets/logo-cr.png`.
-  - Usuario `@dracynthiareyes` y subtítulo profesional (`Dra. Cynthia Reyes López · Ginecología Oncológica · WTC CDMX y Consulta Virtual`).
+  - Usuario `@dracynthiareyes` y subtítulo profesional (`Dra. Cynthia Reyes López · Ginecología Oncológica (CONACEM) · WTC CDMX y Consulta Virtual`).
   - Llamado a la acción visible: **Agenda tu consulta · Datos de contacto en la bio**.
-  - **Fuente clínica exacta** al pie (ej. *Guías NCCN...*, *ESMO Essentials 2024*, *Atlas UNAM*) + nota breve (*Contenido educativo · No sustituye consulta médica*).
-- **Renderizado recomendado:** Generar HTML/CSS autocontenido y renderizar con Chrome headless para garantizar cero errores tipográficos en términos médicos:
+  - **Fuentes clínicas exactas** visibles (al pie de la infografía clásica o en el bloque de cierre de la Lámina 6 del carrusel) + nota breve (*Contenido educativo · No sustituye consulta médica*).
+- **Renderizado recomendado:** Generar HTML/CSS autocontenido, renderizar con Chrome headless y convertir a `.jpg` para garantizar cero errores tipográficos en términos médicos:
   ```bash
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
     --headless=new --disable-gpu --no-sandbox \
@@ -65,7 +79,7 @@ Alternar también las estructuras visuales (cuadrícula 2×2, lista vertical de 
     --window-size=1080,1350 --force-device-scale-factor=1 \
     --screenshot="ruta/salida.png" "file:///ruta/absoluta/infografia.html"
   ```
-  *(Verificar siempre la imagen renderizada para asegurar que no haya texto cortado ni desbordes).*
+  *(Verificar siempre las imágenes renderizadas para asegurar que no haya texto cortado, desbordes ni costuras visibles en ilustraciones).*
 
 ### Requisitos obligatorios en cada texto (caption)
 - Tono empático, claro, riguroso y accesible para pacientes (sin alarmismo).
