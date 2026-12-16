@@ -53,6 +53,9 @@ PUBLICADAS_DIR = FOTOS_DIR / "publicadas"
 GRAPH_BASE = "https://graph.facebook.com/v21.0"
 CDMX_TZ = ZoneInfo("America/Mexico_City")
 GEMINI_MODEL = "gemini-4-hydrogen"
+GEMINI_FALLBACK_MODELS = ("gemini-2.5-flash", "gemini-2.5-pro")
+GEMINI_REINTENTOS_POR_MODELO = 2
+GEMINI_ESPERA_REINTENTO_SEG = 15
 DRIVE_SCOPES = ["https://www.googleapis.com/auth/drive"]
 MIME_TYPES_IMAGEN = (
     "image/jpeg",
@@ -290,6 +293,31 @@ def preparar_jpg_para_redes(raw_bytes: bytes, destino_jpg: Path | None = None) -
 # ---------------------------------------------------------------------------
 
 
+def _es_error_transitorio_o_modelo(exc: Exception) -> bool:
+    """Detecta errores transitorios (503/429/500/504) o modelo no disponible para aplicar reintento/fallback."""
+    status = getattr(exc, "status_code", None) or getattr(exc, "code", None)
+    if status in (404, 429, 500, 502, 503, 504):
+        return True
+    msg = str(exc).lower()
+    indicadores = (
+        "503",
+        "429",
+        "500",
+        "502",
+        "504",
+        "service_unavailable",
+        "high demand",
+        "overloaded",
+        "resource_exhausted",
+        "rate limit",
+        "temporarily unavailable",
+        "internal",
+        "not_found",
+        "not found",
+    )
+    return any(tok in msg for tok in indicadores)
+
+
 def analizar_foto_con_gemini(
     jpg_bytes: bytes,
     nombre_archivo: str,
@@ -337,32 +365,62 @@ def analizar_foto_con_gemini(
         prompt_usuario += "\n\nContexto adicional proporcionado:\n- " + "\n- ".join(contexto_extra)
 
     img_b64 = base64.b64encode(jpg_bytes).decode("utf-8")
+    modelos_a_probar = [modelo] + [m for m in GEMINI_FALLBACK_MODELS if m != modelo]
 
     client = genai.Client(api_key=api_key)
-    interaction = client.interactions.create(
-        model=modelo,
-        system_instruction=SYSTEM_PROMPT_DRA,
-        input=[
-            {"type": "text", "text": prompt_usuario},
-            {
-                "type": "image",
-                "data": img_b64,
-                "mime_type": "image/jpeg",
-            },
-        ],
-        response_format={
-            "type": "text",
-            "mime_type": "application/json",
-            "schema": AnalisisFoto.model_json_schema(),
-        },
-        store=False,
-    )
+    ultimo_error: Exception | None = None
 
-    if not interaction.output_text:
-        raise RuntimeError("Gemini no devolvió texto de salida al analizar la fotografía.")
+    for idx_m, modelo_actual in enumerate(modelos_a_probar):
+        for intento in range(1, GEMINI_REINTENTOS_POR_MODELO + 1):
+            try:
+                interaction = client.interactions.create(
+                    model=modelo_actual,
+                    system_instruction=SYSTEM_PROMPT_DRA,
+                    input=[
+                        {"type": "text", "text": prompt_usuario},
+                        {
+                            "type": "image",
+                            "data": img_b64,
+                            "mime_type": "image/jpeg",
+                        },
+                    ],
+                    response_format={
+                        "type": "text",
+                        "mime_type": "application/json",
+                        "schema": AnalisisFoto.model_json_schema(),
+                    },
+                    store=False,
+                )
+                if not interaction.output_text:
+                    raise RuntimeError(
+                        f"Gemini ({modelo_actual}) no devolvió texto de salida al analizar la fotografía."
+                    )
+                analisis = AnalisisFoto.model_validate_json(interaction.output_text)
+                if idx_m > 0:
+                    print(f"[IA] Análisis completado usando modelo de respaldo: {modelo_actual}")
+                return analisis.model_dump()
+            except Exception as exc:
+                ultimo_error = exc
+                if not _es_error_transitorio_o_modelo(exc):
+                    raise
+                es_ultimo_intento = intento >= GEMINI_REINTENTOS_POR_MODELO
+                hay_mas_modelos = idx_m < len(modelos_a_probar) - 1
+                if not es_ultimo_intento:
+                    print(
+                        f"[AVISO] Error temporal en '{modelo_actual}' (intento {intento}/{GEMINI_REINTENTOS_POR_MODELO}): "
+                        f"{exc}. Reintentando en {GEMINI_ESPERA_REINTENTO_SEG}s..."
+                    )
+                    time.sleep(GEMINI_ESPERA_REINTENTO_SEG)
+                elif hay_mas_modelos:
+                    siguiente = modelos_a_probar[idx_m + 1]
+                    print(
+                        f"[AVISO] '{modelo_actual}' no disponible tras {GEMINI_REINTENTOS_POR_MODELO} intentos. "
+                        f"Cambiando automáticamente a modelo de respaldo '{siguiente}'..."
+                    )
 
-    analisis = AnalisisFoto.model_validate_json(interaction.output_text)
-    return analisis.model_dump()
+    raise RuntimeError(
+        f"No se pudo analizar la fotografía con ninguno de los modelos ({', '.join(modelos_a_probar)}): {ultimo_error}"
+    ) from ultimo_error
 
 
 # ---------------------------------------------------------------------------
