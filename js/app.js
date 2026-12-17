@@ -59,7 +59,8 @@ const GUIAS_POR_ID = {
   "vulva-cambios-piel": "guias/comezon-cambios-piel-vulva.html",
   "vagina-tamizaje-tabaquismo": "guias/comezon-cambios-piel-vulva.html",
   "riesgo-hereditario-brca": "guias/antecedentes-familiares-brca-lynch.html",
-  "endometrio-sindrome-lynch": "guias/antecedentes-familiares-brca-lynch.html"
+  "endometrio-sindrome-lynch": "guias/antecedentes-familiares-brca-lynch.html",
+  "multidisciplinario-segunda-opinion": "guias/cuando-acudir-ginecologa-oncologa-segunda-opinion.html"
 };
 
 /**
