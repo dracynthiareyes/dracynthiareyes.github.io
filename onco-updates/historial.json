@@ -237,6 +237,54 @@
       "estado": "programada",
       "ig_media_id": null,
       "publicada_en": null
+    },
+    {
+      "numero": 13,
+      "slug": "endometrio-sindrome-lynch",
+      "fecha_programada": "2026-12-23",
+      "categoria_id": 6,
+      "categoria_nombre": "Prevención y Genética",
+      "paleta": "blanco_rosa",
+      "layout": "grid_2x2",
+      "titulo": "Síndrome de Lynch y prevención en cáncer de endometrio",
+      "fuente": "ESMO Essentials in Gynaecological Tumours (2024) y Guías NCCN de Neoplasias Uterinas (2027).",
+      "imagen_relativa": "onco-updates/entregas/13-endometrio-sindrome-lynch/oncoupdates-13-endometrio-sindrome-lynch.jpg",
+      "caption_relativa": "onco-updates/entregas/13-endometrio-sindrome-lynch/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
+    },
+    {
+      "numero": 14,
+      "slug": "chequeo-preventivo-etapas",
+      "fecha_programada": "2026-12-25",
+      "categoria_id": 7,
+      "categoria_nombre": "Atención Especializada",
+      "paleta": "lila_ciruela",
+      "layout": "steps_3",
+      "titulo": "Chequeo ginecológico adaptado a cada etapa de tu vida",
+      "fuente": "ESMO Essentials in Gynaecological Tumours (2024) y Atlas de Oncología Ginecológica (UNAM).",
+      "imagen_relativa": "onco-updates/entregas/14-chequeo-preventivo-etapas/oncoupdates-14-chequeo-preventivo-etapas.jpg",
+      "caption_relativa": "onco-updates/entregas/14-chequeo-preventivo-etapas/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
+    },
+    {
+      "numero": 15,
+      "slug": "mama-cirugia-oncoplastica",
+      "fecha_programada": "2026-12-28",
+      "categoria_id": 1,
+      "categoria_nombre": "Patología Mamaria",
+      "paleta": "marfil_dorado",
+      "layout": "myth_reality",
+      "titulo": "Cirugía conservadora y oncoplástica en mama",
+      "fuente": "Guías NCCN de Cáncer de Mama (v3.2025).",
+      "imagen_relativa": "onco-updates/entregas/15-mama-cirugia-oncoplastica/oncoupdates-15-mama-cirugia-oncoplastica.jpg",
+      "caption_relativa": "onco-updates/entregas/15-mama-cirugia-oncoplastica/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
     }
   ]
 }
