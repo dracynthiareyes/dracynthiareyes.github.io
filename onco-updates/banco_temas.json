@@ -33,7 +33,13 @@
     "fuente": "Guías NCCN de Neoplasias Uterinas (2027) y ESMO Essentials in Gynaecological Tumours (2024).",
     "caption_intro": "¿Presentaste un sangrado o manchado vaginal después de la menopausia? Aunque haya sido mínimo o de un solo día, no lo dejes pasar.",
     "caption_cuerpo": "Tras 12 meses continuos sin menstruar, cualquier sangrado vaginal se considera una señal que siempre debe valorarse. En muchos casos se debe a causas benignas (como adelgazamiento del tejido o pólipos), pero también es el síntoma más temprano del cáncer de endometrio, lo que permite detectarlo a tiempo mediante ultrasonido transvaginal y, si está indicado, una biopsia endometrial.",
-    "hashtags": ["#SaludEndometrial", "#Menopausia", "#CancerDeEndometrio", "#SaludFemenina", "#DeteccionOportuna"]
+    "hashtags": [
+      "#SaludEndometrial",
+      "#Menopausia",
+      "#CancerDeEndometrio",
+      "#SaludFemenina",
+      "#DeteccionOportuna"
+    ]
   },
   {
     "slug": "vulva-cambios-piel",
@@ -73,7 +79,13 @@
     "fuente": "Guías NCCN de Cáncer de Vulva (2026) y ESMO Essentials in Gynaecological Tumours (2024).",
     "caption_intro": "¿Llevas semanas con comezón, ardor o notas una mancha o herida que no cicatriza en la vulva? No siempre es una infección común.",
     "caption_cuerpo": "Muchas mujeres pasan meses usando cremas de venta libre sin mejoría. Afecciones benignas crónicas como el liquen escleroso, así como lesiones asociadas al VPH, requieren exploración vulvar especializada y, cuando está indicado, una biopsia pequeña para dar un tratamiento preciso y prevenir complicaciones.",
-    "hashtags": ["#SaludVulvar", "#Ginecologia", "#SaludFemenina", "#PrevencionEnSalud", "#GinecologaCDMX"]
+    "hashtags": [
+      "#SaludVulvar",
+      "#Ginecologia",
+      "#SaludFemenina",
+      "#PrevencionEnSalud",
+      "#GinecologaCDMX"
+    ]
   },
   {
     "slug": "riesgo-hereditario-brca",
@@ -105,7 +117,13 @@
     "fuente": "Guías NCCN de Cáncer de Ovario (2027) y Guías NCCN de Cáncer de Mama (v3.2025).",
     "caption_intro": "¿Hay casos de cáncer de mama o de ovario en tu familia? Tu historia familiar es información clave para cuidar tu salud.",
     "caption_cuerpo": "Tener familiares cercanos con cáncer de mama, ovario, trompa o peritoneo —especialmente en edades jóvenes— puede sugerir una predisposición hereditaria como variantes en BRCA1 o BRCA2. Compartir estos antecedentes en consulta permite valorar asesoría genética y diseñar un plan de vigilancia personalizado.",
-    "hashtags": ["#BRCA", "#PrevencionYGenetica", "#CancerDeMama", "#CancerDeOvario", "#SaludFemenina"]
+    "hashtags": [
+      "#BRCA",
+      "#PrevencionYGenetica",
+      "#CancerDeMama",
+      "#CancerDeOvario",
+      "#SaludFemenina"
+    ]
   },
   {
     "slug": "valor-ginecologa-oncologa",
@@ -137,7 +155,13 @@
     "fuente": "Guías NCCN (2025–2027) y ESMO Essentials in Gynaecological Tumours (2024).",
     "caption_intro": "¿Sabías que no necesitas tener un diagnóstico de cáncer para acudir con una ginecóloga oncóloga?",
     "caption_cuerpo": "Las guías internacionales coinciden en que, ante lesiones precancerosas, resultados alterados en colposcopia o mastografía, masas anexiales complejas o la búsqueda de una segunda opinión, la valoración inicial por una subespecialista certificada en ginecología oncológica marca una diferencia real en la precisión del diagnóstico y en el plan de tratamiento.",
-    "hashtags": ["#SegundaOpinion", "#GinecologaCDMX", "#WTCCDMX", "#AtencionEspecializada", "#SaludFemenina"]
+    "hashtags": [
+      "#SegundaOpinion",
+      "#GinecologaCDMX",
+      "#WTCCDMX",
+      "#AtencionEspecializada",
+      "#SaludFemenina"
+    ]
   },
   {
     "slug": "mama-biopsia-clasificacion",
@@ -173,7 +197,13 @@
     "fuente": "Clasificación OMS de Tumores de Mama y Guías NCCN de Cáncer de Mama (v3.2025).",
     "caption_intro": "Si te solicitaron una biopsia de mama, es normal sentir nervios, pero es uno de los pasos más valiosos para cuidar tu salud.",
     "caption_cuerpo": "Obtener una biopsia con aguja guiada por imagen antes de cualquier procedimiento quirúrgico permite confirmar con exactitud si una lesión es benigna o maligna y, en caso de requerir tratamiento, identificar su perfil molecular para diseñar un plan a la medida y evitar cirugías innecesarias.",
-    "hashtags": ["#PatologiaMamaria", "#BiopsiaDeMama", "#BIRADS", "#Mastografia", "#SaludMamaria"]
+    "hashtags": [
+      "#PatologiaMamaria",
+      "#BiopsiaDeMama",
+      "#BIRADS",
+      "#Mastografia",
+      "#SaludMamaria"
+    ]
   },
   {
     "slug": "vph-colposcopia-lesiones",
@@ -213,7 +243,13 @@
     "fuente": "ESMO Essentials in Gynaecological Tumours (2024) y Atlas de Oncología Ginecológica (UNAM).",
     "caption_intro": "Recibir una prueba positiva de VPH genera muchas dudas, pero tener VPH no es sinónimo de cáncer.",
     "caption_cuerpo": "La mayoría de las personas tendrá contacto con el virus del papiloma humano en algún momento de su vida y muchas infecciones desaparecen por sí solas. Lo importante es dar seguimiento médico oportuno y realizar una colposcopia cuando está indicada para detectar y tratar a tiempo cualquier lesión premaligna del cuello uterino.",
-    "hashtags": ["#VPH", "#Colposcopia", "#PrevencionCervical", "#SaludFemenina", "#DeteccionOportuna"]
+    "hashtags": [
+      "#VPH",
+      "#Colposcopia",
+      "#PrevencionCervical",
+      "#SaludFemenina",
+      "#DeteccionOportuna"
+    ]
   },
   {
     "slug": "ovario-quiste-valoracion",
@@ -245,7 +281,13 @@
     "fuente": "Guías NCCN de Cáncer de Ovario (2027) y ESMO Essentials in Gynaecological Tumours (2024).",
     "caption_intro": "¿Te detectaron un quiste en el ovario en un ultrasonido y no sabes si preocuparte?",
     "caption_cuerpo": "Muchos quistes ováricos en mujeres en edad reproductiva son funcionales y desaparecen en pocos ciclos. Sin embargo, cuando una masa es compleja, persiste en el seguimiento o aparece después de la menopausia, la valoración por una ginecóloga oncóloga permite elegir entre vigilancia segura o el manejo quirúrgico más adecuado.",
-    "hashtags": ["#QuisteOvarico", "#SaludOvarica", "#UltrasonidoGinecologico", "#GinecologaCDMX", "#SaludFemenina"]
+    "hashtags": [
+      "#QuisteOvarico",
+      "#SaludOvarica",
+      "#UltrasonidoGinecologico",
+      "#GinecologaCDMX",
+      "#SaludFemenina"
+    ]
   },
   {
     "slug": "endometrio-minima-invasion",
@@ -277,7 +319,13 @@
     "fuente": "Guías NCCN de Neoplasias Uterinas (2027) y ESMO Essentials in Gynaecological Tumours (2024).",
     "caption_intro": "¿Sabías que en muchos casos de cáncer de endometrio en etapas tempranas es posible operar mediante cirugía de mínima invasión?",
     "caption_cuerpo": "Las guías internacionales respaldan el abordaje laparoscópico en pacientes seleccionadas: mantiene la misma seguridad oncológica que la cirugía abierta tradicional, con ventajas como incisiones pequeñas, menor dolor postoperatorio, menos estancia hospitalaria y una reincorporación más rápida a tus actividades.",
-    "hashtags": ["#CirugiaDeMinimaInvasion", "#Laparoscopia", "#SaludEndometrial", "#GinecologaCDMX", "#WTCCDMX"]
+    "hashtags": [
+      "#CirugiaDeMinimaInvasion",
+      "#Laparoscopia",
+      "#SaludEndometrial",
+      "#GinecologaCDMX",
+      "#WTCCDMX"
+    ]
   },
   {
     "slug": "vagina-factores-modificables",
@@ -313,7 +361,13 @@
     "fuente": "Guías NCCN de Cáncer de Vagina (2027) y ESMO Essentials in Gynaecological Tumours (2024).",
     "caption_intro": "Cuidar tu salud ginecológica también incluye hábitos diarios que reducen factores de riesgo modificables.",
     "caption_cuerpo": "Las lesiones de cuello uterino y vagina comparten factores como la infección persistente por VPH y el tabaquismo. Dejar de fumar, mantener tus chequeos al día y acudir a valoración si notas sangrado después de las relaciones sexuales o flujo inusual son medidas concretas para proteger tu bienestar.",
-    "hashtags": ["#SaludGinecologica", "#PrevencionEnSalud", "#VPH", "#SaludFemenina", "#DeteccionOportuna"]
+    "hashtags": [
+      "#SaludGinecologica",
+      "#PrevencionEnSalud",
+      "#VPH",
+      "#SaludFemenina",
+      "#DeteccionOportuna"
+    ]
   },
   {
     "slug": "endometrio-sindrome-lynch",
@@ -353,7 +407,13 @@
     "fuente": "ESMO Essentials in Gynaecological Tumours (2024) y Guías NCCN de Neoplasias Uterinas (2027).",
     "caption_intro": "¿Habías escuchado hablar del síndrome de Lynch? Es la principal condición hereditaria asociada al cáncer de endometrio y de colon.",
     "caption_cuerpo": "Cuando en una familia hay varios antecedentes de cáncer de colon, endometrio u ovario —especialmente en personas menores de 50 años—, conviene evaluar asesoría genética. Detectar esta predisposición a tiempo permite establecer estrategias de vigilancia temprana y cuidado personalizado.",
-    "hashtags": ["#SindromeDeLynch", "#PrevencionYGenetica", "#CancerDeEndometrio", "#SaludFemenina", "#DeteccionOportuna"]
+    "hashtags": [
+      "#SindromeDeLynch",
+      "#PrevencionYGenetica",
+      "#CancerDeEndometrio",
+      "#SaludFemenina",
+      "#DeteccionOportuna"
+    ]
   },
   {
     "slug": "chequeo-preventivo-etapas",
@@ -385,7 +445,13 @@
     "fuente": "ESMO Essentials in Gynaecological Tumours (2024) y Atlas de Oncología Ginecológica (UNAM).",
     "caption_intro": "El chequeo ginecológico no es igual a los 25, a los 42 o después de la menopausia: evoluciona contigo.",
     "caption_cuerpo": "Adaptar tu revisión anual a tu edad, síntomas y antecedentes familiares —combinando exploración clínica, tamizaje cervical, estudio mamario y acompañamiento en climaterio— es la forma más efectiva de prevenir enfermedades y cuidar tu bienestar integral en cada etapa.",
-    "hashtags": ["#ChequeoAnual", "#PrevencionEnSalud", "#SaludFemenina", "#GinecologaCDMX", "#WTCCDMX"]
+    "hashtags": [
+      "#ChequeoAnual",
+      "#PrevencionEnSalud",
+      "#SaludFemenina",
+      "#GinecologaCDMX",
+      "#WTCCDMX"
+    ]
   },
   {
     "slug": "mama-cirugia-oncoplastica",
@@ -417,6 +483,492 @@
     "fuente": "Guías NCCN de Cáncer de Mama (v3.2025).",
     "caption_intro": "¿Sabías que en muchos casos de cáncer de mama en etapas tempranas no es necesario retirar toda la mama?",
     "caption_cuerpo": "La cirugía conservadora con técnicas oncoplásticas permite extirpar la lesión con márgenes oncológicos seguros mientras se cuida la forma y simetría mamaria. Cada caso se valora de forma individualizada para ofrecerte un plan seguro, claro y respetuoso con tu bienestar físico y emocional.",
-    "hashtags": ["#CirugiaOncoplastica", "#PatologiaMamaria", "#CancerDeMama", "#SegundaOpinion", "#GinecologaCDMX"]
+    "hashtags": [
+      "#CirugiaOncoplastica",
+      "#PatologiaMamaria",
+      "#CancerDeMama",
+      "#SegundaOpinion",
+      "#GinecologaCDMX"
+    ]
+  },
+  {
+    "slug": "mama-entender-birads",
+    "categoria_id": 1,
+    "titulo": "Mastografía y ultrasonido: cómo entender tu BI-RADS",
+    "titulo_destacado": "tu BI-RADS",
+    "subtitulo": "El sistema BI-RADS traduce las imágenes de tu estudio mamario en una guía clara para decidir el siguiente paso médico.",
+    "layout": "steps_3",
+    "items": [
+      {
+        "titulo": "BI-RADS 0, 1 y 2: estudios de rutina",
+        "texto": "Un 0 indica que faltan proyecciones o ultrasonido complementario. Los grados 1 y 2 son normales o hallazgos benignos de control anual."
+      },
+      {
+        "titulo": "BI-RADS 3: seguimiento a corto plazo",
+        "texto": "Señala un hallazgo probablemente benigno. Tu especialista suele indicar vigilancia con imagen cada 6 meses para confirmar estabilidad."
+      },
+      {
+        "titulo": "BI-RADS 4 y 5: indicación de biopsia",
+        "texto": "Sugieren una lesión sospechosa que requiere biopsia guiada por imagen. No equivale a diagnóstico final, sino a estudiar el tejido."
+      }
+    ],
+    "callout": {
+      "badge_grande": "BI-RADS",
+      "badge_chico": "Guía de imagen",
+      "titulo": "Cada categoría orienta tu plan",
+      "texto": "Lleva siempre tus imágenes previas a consulta para comparar cambios y definir el manejo más seguro para ti."
+    },
+    "fuente": "Guías NCCN de Cáncer de Mama v3.2025 y Clasificación OMS de Tumores de Mama.",
+    "caption_intro": "Recibir el resultado de una mastografía o ultrasonido con letras y números puede generar incertidumbre si nadie te lo explica con calma.",
+    "caption_cuerpo": "El sistema BI-RADS fue creado precisamente para estandarizar el lenguaje entre radiología y tu médica tratante. Un BI-RADS 0 solo pide completar la evaluación, mientras que un 1 o 2 confirman normalidad o hallazgos benignos. Un grado 3 invita a vigilar la estabilidad con otro estudio en pocos meses, y los grados 4 o 5 indican que conviene tomar una biopsia para analizar las células con precisión. Recuerda que incluso en categorías que requieren biopsia, muchos resultados terminan siendo benignos; lo más importante es acudir a revisión para interpretar tus imágenes junto con tu exploración clínica.",
+    "hashtags": [
+      "#BIRADS",
+      "#Mastografia",
+      "#SaludMamaria",
+      "#DeteccionOportuna"
+    ]
+  },
+  {
+    "slug": "mama-mitos-mastografia",
+    "categoria_id": 1,
+    "titulo": "Mitos frecuentes sobre la mastografía de tamizaje",
+    "titulo_destacado": "la mastografía",
+    "subtitulo": "Despejar dudas sobre este estudio te ayuda a realizar tus controles mamarios a tiempo, con tranquilidad y respaldo médico.",
+    "layout": "myth_reality",
+    "items": [
+      {
+        "mito": "La radiación de la mastografía anual provoca cáncer de mama con el tiempo.",
+        "realidad": "La dosis de radiación es mínima y segura; detectar lesiones a tiempo ofrece un beneficio mucho mayor."
+      },
+      {
+        "mito": "Si no tengo molestias ni bultos palpables, no necesito hacerme el estudio.",
+        "realidad": "El tamizaje detecta cambios milimétricos antes de que existan síntomas, cuando hay más opciones de cura."
+      },
+      {
+        "mito": "Si tengo implantes mamarios o mamas densas no sirve la mastografía.",
+        "realidad": "Sí se realiza con técnicas especiales y se complementa con ultrasonido mamario según la densidad de tu tejido."
+      }
+    ],
+    "callout": {
+      "badge_grande": "1x Año",
+      "badge_chico": "Desde los 40",
+      "titulo": "Tu control anual salva vidas",
+      "texto": "La mastografía sigue siendo la herramienta principal de tamizaje; consulta si requieres ultrasonido adicional."
+    },
+    "fuente": "Guías NCCN de Cáncer de Mama v3.2025.",
+    "caption_intro": "El miedo a la radiación o la idea de que si nada duele todo está bien suelen retrasar estudios preventivos valiosos.",
+    "caption_cuerpo": "La mastografía de tamizaje utiliza una dosis muy baja de rayos X, regulada bajo estándares internacionales de seguridad. Su objetivo no es buscar lo que ya se siente al tacto, sino identificar microcalcificaciones o nódulos milimétricos años antes de que causen molestias. Si tienes mamas densas o implantes, el estudio sigue siendo fundamental y tu especialista valorará si conviene acompañarlo con ultrasonido mamario para obtener una evaluación completa y confiable.",
+    "hashtags": [
+      "#MastografiaAnual",
+      "#PrevencionMama",
+      "#SaludFemenina",
+      "#MitosYRealidades"
+    ]
+  },
+  {
+    "slug": "cervical-vacuna-vph-adultas",
+    "categoria_id": 2,
+    "titulo": "Vacuna contra el VPH en adultas: puntos clave",
+    "titulo_destacado": "el VPH",
+    "subtitulo": "La vacunación contra el virus del papiloma humano también puede beneficiar a mujeres adultas tras una valoración individual.",
+    "layout": "checklist",
+    "items": [
+      {
+        "titulo": "Protege frente a tipos de alto riesgo",
+        "texto": "Aunque hayas iniciado vida sexual, la vacuna previene infecciones por cepas oncogénicas a las que aún no te hayas expuesto."
+      },
+      {
+        "titulo": "Útil tras tratar lesiones previas",
+        "texto": "En mujeres tratadas por lesiones cervicales, puede considerarse como apoyo para reducir el riesgo de nuevas infecciones."
+      },
+      {
+        "titulo": "No sustituye al Papanicolaou",
+        "texto": "Vacunarte es un escudo adicional, pero debes continuar con tu tamizaje cervical periódico según tu edad y antecedentes."
+      },
+      {
+        "titulo": "Valoración médica individualizada",
+        "texto": "Tu ginecóloga evaluará tu edad, historial de pruebas de VPH y esquema recomendado para confirmar si eres candidata."
+      }
+    ],
+    "callout": {
+      "badge_grande": "VPH",
+      "badge_chico": "Escudo activo",
+      "titulo": "Prevención que suma protección",
+      "texto": "Combinar vacunación y tamizaje cervical regular es la estrategia más eficaz para prevenir el cáncer cervicouterino."
+    },
+    "fuente": "ESMO Essentials in Gynaecological Tumours (2024) y Atlas de Oncología Ginecológica (UNAM).",
+    "caption_intro": "Muchas mujeres piensan que la vacuna contra el VPH es exclusiva de la adolescencia, pero en la etapa adulta también puede ofrecer beneficios.",
+    "caption_cuerpo": "Aunque el mayor impacto preventivo se logra antes del inicio de la vida sexual, existen decenas de tipos de VPH y rara vez una persona se ha expuesto a todos los incluidos en la vacuna. Además, en mujeres que ya recibieron tratamiento por lesiones cervicales de alto grado, la vacunación puede comentarse en consulta como herramienta complementaria. Eso sí, vacunarse no reemplaza al Papanicolaou ni a la prueba de VPH; ambas estrategias trabajan en equipo para proteger tu cuello uterino.",
+    "hashtags": [
+      "#VacunaVPH",
+      "#CancerCervicouterino",
+      "#PrevencionCervical",
+      "#SaludSexual"
+    ]
+  },
+  {
+    "slug": "cervical-lesiones-nic-significado",
+    "categoria_id": 2,
+    "titulo": "Lesiones cervicales NIC 1, 2 y 3: qué significan",
+    "titulo_destacado": "Lesiones cervicales",
+    "subtitulo": "Conocer el grado de una neoplasia intraepitelial cervical te permite entender por qué algunas se vigilan y otras se tratan.",
+    "layout": "grid_2x2",
+    "items": [
+      {
+        "icono": "lupa",
+        "titulo": "¿Qué es una lesión NIC?",
+        "texto": "Son cambios celulares precancerosos en el cuello uterino asociados al VPH, detectados mediante biopsia."
+      },
+      {
+        "icono": "calendario",
+        "titulo": "NIC 1: lesión de bajo grado",
+        "texto": "Suele desaparecer sola por respuesta inmune; generalmente se indica seguimiento médico sin cirugía."
+      },
+      {
+        "icono": "alerta",
+        "titulo": "NIC 2 y 3: alto grado",
+        "texto": "Tienen mayor probabilidad de persistir o progresar si no se atienden, por lo que suelen requerir manejo."
+      },
+      {
+        "icono": "check",
+        "titulo": "Tratamiento conservador eficaz",
+        "texto": "Procedimientos ambulatorios como el cono cervical retiran la zona afectada preservando la salud uterina."
+      }
+    ],
+    "callout": {
+      "badge_grande": "NIC 1-3",
+      "badge_chico": "Lesión previa",
+      "titulo": "Detectar a tiempo evita el cáncer",
+      "texto": "Una lesión NIC no es cáncer invasor; atenderla con ginecología especializada detiene su evolución de forma segura."
+    },
+    "fuente": "ESMO Essentials in Gynaecological Tumours (2024) y Atlas de Oncología Ginecológica (UNAM).",
+    "caption_intro": "Escuchar el término neoplasia intraepitelial cervical o NIC después de una biopsia suele asustar, pero es una noticia manejable.",
+    "caption_cuerpo": "Las siglas NIC indican cambios en la capa superficial del cuello uterino, no un cáncer invasor. En el grado NIC 1, el propio sistema inmunológico suele eliminar la lesión con el tiempo, por lo que basta con vigilancia ordenada. En cambio, los grados NIC 2 y NIC 3 representan lesiones de alto grado que conviene retirar mediante procedimientos ambulatorios precisos para impedir que evolucionen con los años. Entender tu reporte te da calma y claridad para cumplir tus controles.",
+    "hashtags": [
+      "#Colposcopia",
+      "#VPH",
+      "#PrevencionCervical",
+      "#SaludCervical"
+    ]
+  },
+  {
+    "slug": "ovario-mitos-ca125",
+    "categoria_id": 3,
+    "titulo": "Mitos y realidades del marcador tumoral CA-125",
+    "titulo_destacado": "marcador tumoral",
+    "subtitulo": "El análisis de sangre CA-125 suele generar dudas y angustia; conoce cuál es su verdadero papel en la salud ovárica.",
+    "layout": "myth_reality",
+    "items": [
+      {
+        "mito": "Un CA-125 elevado siempre significa que tengo cáncer de ovario.",
+        "realidad": "También se eleva por endometriosis, miomas, quistes benignos, infección pélvica o incluso durante la menstruación."
+      },
+      {
+        "mito": "Debo hacerme el CA-125 cada año como prueba de rutina para prevenirlo.",
+        "realidad": "No se recomienda como tamizaje en mujeres sin síntomas ni riesgo genético, porque da muchos falsos positivos."
+      },
+      {
+        "mito": "Si mi CA-125 salió normal, descarto por completo cualquier tumor ovárico.",
+        "realidad": "Algunos tumores ováricos iniciales o de ciertos subtipos no lo elevan; el ultrasonido experto es indispensable."
+      }
+    ],
+    "callout": {
+      "badge_grande": "CA-125",
+      "badge_chico": "Contexto real",
+      "titulo": "Un dato aislado no da diagnóstico",
+      "texto": "El CA-125 siempre se interpreta junto con tu edad, síntomas y ultrasonido pélvico en manos especializadas."
+    },
+    "fuente": "Guías NCCN de Cáncer de Ovario 2025–2027 y ESMO Essentials in Gynaecological Tumours (2024).",
+    "caption_intro": "Un resultado alterado de CA-125 en el laboratorio puede causar enorme angustia antes de llegar a consulta, pero rara vez cuenta toda la historia.",
+    "caption_cuerpo": "El CA-125 es una proteína que se eleva ante cualquier inflamación del peritoneo o de los órganos pélvicos. Por eso es frecuente verlo alto en condiciones benignas como endometriosis, miomatosis uterina o enfermedad pélvica inflamatoria. Tampoco sirve como prueba de chequeo anual en población general, ya que provoca falsas alarmas sin mejorar la supervivencia. Su verdadero valor aparece cuando una especialista lo integra con tu edad, historia clínica y hallazgos de imagen pélvica.",
+    "hashtags": [
+      "#CA125",
+      "#SaludOvarica",
+      "#CancerDeOvario",
+      "#MitosMedicos"
+    ]
+  },
+  {
+    "slug": "ovario-estudio-masa-anexial",
+    "categoria_id": 3,
+    "titulo": "¿Cómo se estudia una masa anexial paso a paso?",
+    "titulo_destacado": "masa anexial",
+    "subtitulo": "Ante un hallazgo en el ovario o la trompa, seguir una ruta diagnóstica ordenada evita cirugías innecesarias o incompletas.",
+    "layout": "steps_3",
+    "items": [
+      {
+        "titulo": "1. Historia clínica y exploración",
+        "texto": "Se revisan tu edad, estado hormonal, antecedentes familiares y síntomas como distensión o dolor pélvico para estimar el riesgo inicial."
+      },
+      {
+        "titulo": "2. Ultrasonido pélvico especializado",
+        "texto": "Evalúa tamaño, paredes, tabiques y flujo vascular de la lesión; si quedan dudas, se solicita resonancia magnética o tomografía."
+      },
+      {
+        "titulo": "3. Marcadores y decisión quirúrgica",
+        "texto": "Según la edad se solicitan marcadores en sangre. Si hay sospecha oncológica, la cirugía debe realizarla una ginecóloga oncóloga."
+      }
+    ],
+    "callout": {
+      "badge_grande": "Orden",
+      "badge_chico": "Ruta segura",
+      "titulo": "Diagnóstico antes de operar",
+      "texto": "Planear adecuadamente el estudio de una masa ovárica permite elegir entre vigilancia, cirugía conservadora o estadificación."
+    },
+    "fuente": "Guías NCCN de Cáncer de Ovario 2025–2027 y ESMO Essentials in Gynaecological Tumours (2024).",
+    "caption_intro": "Cuando un ultrasonido reporta un quiste o masa en el ovario, lo primero que surge es la pregunta de si hay que operar de inmediato.",
+    "caption_cuerpo": "La respuesta depende de estudiar la lesión con orden. No todas las masas anexiales son iguales: muchas son quistes funcionales o benignos que solo requieren seguimiento, mientras que otras presentan características complejas que ameritan estudios de imagen avanzados y marcadores tumorales específicos según tu edad. Si existe sospecha de malignidad, contar desde el inicio con una ginecóloga oncóloga marca la diferencia para realizar el procedimiento correcto en un solo tiempo quirúrgico.",
+    "hashtags": [
+      "#MasaAnexial",
+      "#SaludOvarica",
+      "#UltrasonidoPelvico",
+      "#CirugiaOncologica"
+    ]
+  },
+  {
+    "slug": "endometrio-hiperplasia-vigilancia",
+    "categoria_id": 4,
+    "titulo": "Hiperplasia endometrial: señales y vigilancia",
+    "titulo_destacado": "Hiperplasia endometrial",
+    "subtitulo": "El engrosamiento excesivo del revestimiento interno del útero es una condición tratable que conviene atender a tiempo.",
+    "layout": "grid_2x2",
+    "items": [
+      {
+        "icono": "alerta",
+        "titulo": "Señal principal: sangrado",
+        "texto": "Menstruaciones muy abundantes, sangrados entre periodos o cualquier sangrado tras la menopausia requieren estudio."
+      },
+      {
+        "icono": "lupa",
+        "titulo": "Biopsia: estudio clave",
+        "texto": "El ultrasonido mide el grosor del endometrio, pero solo la biopsia endometrial distingue si hay células atípicas."
+      },
+      {
+        "icono": "escudo",
+        "titulo": "Sin atipia vs. con atipia",
+        "texto": "Sin atipia suele responder a tratamiento hormonal con progestágenos; con atipia exige manejo más estrecho."
+      },
+      {
+        "icono": "estetoscopio",
+        "titulo": "Control con especialista",
+        "texto": "La valoración oncológica define si requieres histerectomía o seguimiento seguro si deseas preservar fertilidad."
+      }
+    ],
+    "callout": {
+      "badge_grande": "Biopsia",
+      "badge_chico": "Dato preciso",
+      "titulo": "No te quedes solo con el ultrasonido",
+      "texto": "Ante sangrado uterino anormal, estudiar el tejido endometrial permite actuar antes de que evolucione a cáncer."
+    },
+    "fuente": "Guías NCCN de Neoplasias Uterinas 2025–2027 y ESMO Essentials in Gynaecological Tumours (2024).",
+    "caption_intro": "Cuando el revestimiento interno del útero crece más de lo habitual por un estímulo hormonal sostenido, hablamos de hiperplasia endometrial.",
+    "caption_cuerpo": "Su síntoma más común es el sangrado uterino anormal, ya sea en forma de reglas muy abundantes, sangrados intermenstruales o cualquier manchado después de la menopausia. Aunque el ultrasonido transvaginal nos orienta sobre el grosor endometrial, la biopsia es indispensable para saber si existen células con atipia. Diferenciar entre hiperplasia sin atipia y con atipia permite indicar desde tratamientos médicos conservadores hasta cirugía preventiva oportuna.",
+    "hashtags": [
+      "#HiperplasiaEndometrial",
+      "#SaludUterina",
+      "#SangradoAnormal",
+      "#Endometrio"
+    ]
+  },
+  {
+    "slug": "endometrio-factores-riesgo-proteccion",
+    "categoria_id": 4,
+    "titulo": "Cáncer de endometrio: riesgo y prevención",
+    "titulo_destacado": "riesgo y prevención",
+    "subtitulo": "Gran parte del riesgo endometrial se relaciona con el equilibrio hormonal; conocer estos factores te ayuda a cuidar tu útero.",
+    "layout": "checklist",
+    "items": [
+      {
+        "titulo": "Mantener un peso saludable",
+        "texto": "El tejido adiposo produce estrógenos adicionales; cuidar tu composición corporal reduce el estímulo sobre el endometrio."
+      },
+      {
+        "titulo": "Controlar diabetes e hipertensión",
+        "texto": "El síndrome metabólico se asocia con mayor riesgo uterino; llevar control médico y actividad física es un gran protector."
+      },
+      {
+        "titulo": "Atender ciclos irregulares o SOP",
+        "texto": "Pasar meses sin ovular expone al útero a estrógenos sin progesterona; regularizar tus ciclos protege tu endometrio."
+      },
+      {
+        "titulo": "Evitar hormonas sin supervisión",
+        "texto": "Si tienes útero y usas terapia hormonal en menopausia, debe incluir progestágeno indicado por tu médica especialista."
+      }
+    ],
+    "callout": {
+      "badge_grande": "Balance",
+      "badge_chico": "Hábitos clave",
+      "titulo": "Cuidar tu metabolismo protege",
+      "texto": "Pequeños cambios sostenidos en peso, ejercicio y control hormonal disminuyen de forma real el riesgo endometrial."
+    },
+    "fuente": "Guías NCCN de Neoplasias Uterinas 2025–2027 y Atlas de Oncología Ginecológica (UNAM).",
+    "caption_intro": "El cáncer de endometrio es uno de los tumores ginecológicos más frecuentes, pero también uno en los que los hábitos y el control médico influyen mucho.",
+    "caption_cuerpo": "El endometrio responde de manera directa al equilibrio entre estrógenos y progesterona. Condiciones como el sobrepeso, la resistencia a la insulina o el síndrome de ovario poliquístico no atendido pueden mantener al útero bajo un estímulo estrogénico prolongado. Cuidar tu salud metabólica, mantener actividad física regular y consultar ante irregularidades menstruales o antes de iniciar terapia hormonal son pasos concretos y efectivos para proteger tu útero.",
+    "hashtags": [
+      "#CancerDeEndometrio",
+      "#SaludHormonal",
+      "#PrevencionUterina",
+      "#BienestarFemenino"
+    ]
+  },
+  {
+    "slug": "vagina-sangrado-flujo-estudio",
+    "categoria_id": 5,
+    "titulo": "Sangrado o flujo vaginal inusual: cómo se evalúa",
+    "titulo_destacado": "flujo vaginal",
+    "subtitulo": "Aunque la mayoría de los síntomas vaginales son benignos, cuando persisten merecen una revisión cuidadosa para descartar lesiones.",
+    "layout": "steps_3",
+    "items": [
+      {
+        "titulo": "1. Identifica señales persistentes",
+        "texto": "Consulta si notas sangrado tras las relaciones sexuales, flujo acuoso o con sangre que no cede, dolor pélvico o sensación de bulto vaginal."
+      },
+      {
+        "titulo": "2. Exploración y colposcopia vaginal",
+        "texto": "En consultorio se revisan todas las paredes vaginales con aumento y tinciones especiales para localizar áreas irritadas o sospechosas."
+      },
+      {
+        "titulo": "3. Biopsia dirigida si hay lesión",
+        "texto": "Si se observa una zona alterada, se toma una muestra pequeña bajo anestesia local para descartar neoplasia vaginal o infección por VPH."
+      }
+    ],
+    "callout": {
+      "badge_grande": "Revisión",
+      "badge_chico": "Sin tabúes",
+      "titulo": "No normalices el sangrado poscoital",
+      "texto": "Si ya tuviste histerectomía, aún debes revisar la cúpula vaginal ante cualquier sangrado o síntoma persistente."
+    },
+    "fuente": "Guías NCCN de Cáncer de Vagina 2027 y Guías NCCN de Cáncer de Vulva 2026.",
+    "caption_intro": "Muchas mujeres atribuyen el sangrado después de las relaciones o un flujo distinto a simples infecciones y dejan pasar meses antes de revisarse.",
+    "caption_cuerpo": "Si bien la mayoría de las molestias vaginales tienen causas benignas como atrofia o infecciones tratables, cuando un síntoma persiste o reaparece conviene explorarlo directamente. Durante la revisión ginecológica observamos cuidadosamente las paredes vaginales y, si es necesario, realizamos una colposcopia vaginal y una biopsia dirigida. Incluso después de una histerectomía, acudir a revisión ante cualquier manchado permite detectar lesiones tempranas de manera oportuna.",
+    "hashtags": [
+      "#SaludVaginal",
+      "#SangradoPoscoital",
+      "#RevisionGinecologica",
+      "#PrevencionVPH"
+    ]
+  },
+  {
+    "slug": "genetica-asesoramiento-brca",
+    "categoria_id": 6,
+    "titulo": "Asesoramiento genético BRCA: ¿cuándo considerarlo?",
+    "titulo_destacado": "genético BRCA",
+    "subtitulo": "Detectar variantes en genes como BRCA1 o BRCA2 permite diseñar estrategias personalizadas de vigilancia y reducción de riesgo.",
+    "layout": "checklist",
+    "items": [
+      {
+        "titulo": "Cáncer de mama en edades tempranas",
+        "texto": "Diagnóstico personal o familiar de cáncer de mama antes de los 50 años, en ambas mamas o del subtipo triple negativo."
+      },
+      {
+        "titulo": "Antecedente de cáncer de ovario",
+        "texto": "Toda mujer con cáncer epitelial de ovario, trompa o peritoneo, o con familiares cercanas afectadas, debe ser valorada."
+      },
+      {
+        "titulo": "Varios casos en la misma rama",
+        "texto": "Dos o más familiares del lado materno o paterno con cáncer de mama, ovario, páncreas o próstata de alto riesgo."
+      },
+      {
+        "titulo": "Acompañamiento antes del estudio",
+        "texto": "El asesoramiento genético explica qué mide la prueba, cómo interpretar variantes y qué opciones médicas existen."
+      }
+    ],
+    "callout": {
+      "badge_grande": "BRCA1/2",
+      "badge_chico": "Riesgo guiado",
+      "titulo": "Información que te da poder",
+      "texto": "Conocer una predisposición genética no es una sentencia; te permite prevenir antes y cuidar también a tu familia."
+    },
+    "fuente": "Guías NCCN de Cáncer de Mama v3.2025 y Guías NCCN de Cáncer de Ovario 2025–2027.",
+    "caption_intro": "Hoy las pruebas genéticas ya no son solo investigación; en ciertos historiales médicos son una herramienta clave de medicina preventiva.",
+    "caption_cuerpo": "Las variantes patogénicas en genes como BRCA1 y BRCA2 aumentan el riesgo de desarrollar cáncer de mama y de ovario a lo largo de la vida. Identificar quién es candidata a una prueba genética comienza con un buen árbol familiar y asesoramiento especializado previo. Contar con esta información permite ajustar la edad y frecuencia de estudios como la resonancia mamaria, valorar cirugías reductoras de riesgo cuando corresponde y orientar a otros familiares para que también cuiden su salud a tiempo.",
+    "hashtags": [
+      "#GeneticaOncologica",
+      "#BRCA",
+      "#PrevencionActiva",
+      "#CancerHereditario"
+    ]
+  },
+  {
+    "slug": "genetica-mitos-herencia-ginecologica",
+    "categoria_id": 6,
+    "titulo": "Mitos sobre la herencia en el cáncer ginecológico",
+    "titulo_destacado": "la herencia",
+    "subtitulo": "Entender qué parte del cáncer se hereda y qué parte depende de otros factores te ayuda a evaluar tu historia familiar sin mitos.",
+    "layout": "myth_reality",
+    "items": [
+      {
+        "mito": "La mayoría de los cánceres ginecológicos y de mama son hereditarios.",
+        "realidad": "Solo alrededor del 5% al 15% tienen causa hereditaria directa; la mayoría ocurren de forma esporádica."
+      },
+      {
+        "mito": "El riesgo genético de cáncer de ovario o mama solo se hereda por la madre.",
+        "realidad": "Las variantes en genes como BRCA1, BRCA2 o Lynch pueden heredarse igual por línea paterna que por línea materna."
+      },
+      {
+        "mito": "Si nadie en mi familia tuvo cáncer, no necesito mis chequeos preventivos.",
+        "realidad": "No tener antecedentes no elimina el riesgo; tus estudios de tamizaje siguen siendo esenciales en cada etapa."
+      }
+    ],
+    "callout": {
+      "badge_grande": "5-15%",
+      "badge_chico": "Hereditarios",
+      "titulo": "Revisa ambas ramas familiares",
+      "texto": "Comparte en consulta los antecedentes de madre y padre para saber si requieres vigilancia genética especializada."
+    },
+    "fuente": "Guías NCCN de Cáncer de Ovario 2025–2027 y Guías NCCN de Neoplasias Uterinas 2025–2027.",
+    "caption_intro": "Alrededor de la herencia del cáncer circulan ideas equivocadas que pueden dar falsa tranquilidad o miedo innecesario.",
+    "caption_cuerpo": "Por un lado, la mayor parte de los tumores ginecológicos y de mama aparecen sin que exista una mutación heredada, por lo que no tener familiares afectados no sustituye a tu mastografía ni a tu control cervical. Por otro lado, cuando sí existe una predisposición genética, muchas personas olvidan preguntar por los antecedentes del lado del padre, aunque un padre puede transmitir exactamente igual variantes en genes BRCA o del síndrome de Lynch. Revisar tu historia completa en consulta te permite cuidar tu salud con datos reales.",
+    "hashtags": [
+      "#CancerHereditario",
+      "#HistoriaFamiliar",
+      "#PrevencionOncologica",
+      "#SaludFemenina"
+    ]
+  },
+  {
+    "slug": "especializada-preservacion-fertilidad",
+    "categoria_id": 7,
+    "titulo": "Preservación de la fertilidad en cáncer femenino",
+    "titulo_destacado": "la fertilidad",
+    "subtitulo": "Recibir un diagnóstico oncológico en edad reproductiva no siempre cierra la puerta a la maternidad si se planea desde el inicio.",
+    "layout": "grid_2x2",
+    "items": [
+      {
+        "icono": "reloj",
+        "titulo": "Hablarlo antes de iniciar",
+        "texto": "El mejor momento para valorar opciones es tras el diagnóstico y antes de cirugía, quimioterapia o radiación."
+      },
+      {
+        "icono": "corazon",
+        "titulo": "Opciones de reproducción",
+        "texto": "Según el caso, puede realizarse congelación de óvulos o embriones sin retrasar de forma segura el tratamiento."
+      },
+      {
+        "icono": "escudo",
+        "titulo": "Cirugías preservadoras",
+        "texto": "En estadios muy iniciales de cuello uterino, ovario o endometrio seleccionados, existen manejos conservadores."
+      },
+      {
+        "icono": "estetoscopio",
+        "titulo": "Equipo médico coordinado",
+        "texto": "Ginecología oncológica y biología de la reproducción trabajan juntas para cuidar tu salud y tu proyecto de vida."
+      }
+    ],
+    "callout": {
+      "badge_grande": "A tiempo",
+      "badge_chico": "Plan integral",
+      "titulo": "Tu proyecto de vida importa",
+      "texto": "Pregunta desde la primera consulta sobre opciones seguras para proteger tu fertilidad sin comprometer tu curación."
+    },
+    "fuente": "Guías NCCN de Cáncer de Mama v3.2025, Guías NCCN de Neoplasias Uterinas 2025–2027 y ESMO Essentials in Gynaecological Tumours (2024).",
+    "caption_intro": "Para una mujer joven que recibe un diagnóstico oncológico, cuidar la salud es la prioridad, pero el deseo de ser madre en el futuro también merece espacio.",
+    "caption_cuerpo": "Hoy la oncofertilidad nos permite valorar alternativas seguras antes de comenzar el tratamiento. Dependiendo del tipo de tumor, su etapa y la urgencia clínica, es posible considerar técnicas de criopreservación de óvulos o embriones, o bien cirugías conservadoras estrictamente seleccionadas en etapas muy tempranas de cáncer cervicouterino, ovárico o endometrial. Hablar de este tema desde la primera consulta permite coordinar a tu equipo médico sin poner en riesgo tu pronóstico oncológico.",
+    "hashtags": [
+      "#Oncofertilidad",
+      "#SaludReproductiva",
+      "#CalidadDeVida",
+      "#AtencionIntegral"
+    ]
   }
 ]

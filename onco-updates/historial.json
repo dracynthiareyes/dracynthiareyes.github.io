@@ -287,6 +287,54 @@
       "estado": "programada",
       "ig_media_id": null,
       "publicada_en": null
+    },
+    {
+      "numero": 16,
+      "slug": "mama-entender-birads",
+      "fecha_programada": "2026-12-30",
+      "categoria_id": 1,
+      "categoria_nombre": "Patología Mamaria",
+      "paleta": "rosa_guinda",
+      "layout": "steps_3",
+      "titulo": "Mastografía y ultrasonido: cómo entender tu BI-RADS",
+      "fuente": "Guías NCCN de Cáncer de Mama v3.2025 y Clasificación OMS de Tumores de Mama.",
+      "imagen_relativa": "onco-updates/entregas/16-mama-entender-birads/oncoupdates-16-mama-entender-birads.jpg",
+      "caption_relativa": "onco-updates/entregas/16-mama-entender-birads/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
+    },
+    {
+      "numero": 17,
+      "slug": "mama-mitos-mastografia",
+      "fecha_programada": "2027-01-01",
+      "categoria_id": 1,
+      "categoria_nombre": "Patología Mamaria",
+      "paleta": "azul_clinico",
+      "layout": "myth_reality",
+      "titulo": "Mitos frecuentes sobre la mastografía de tamizaje",
+      "fuente": "Guías NCCN de Cáncer de Mama v3.2025.",
+      "imagen_relativa": "onco-updates/entregas/17-mama-mitos-mastografia/oncoupdates-17-mama-mitos-mastografia.jpg",
+      "caption_relativa": "onco-updates/entregas/17-mama-mitos-mastografia/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
+    },
+    {
+      "numero": 18,
+      "slug": "cervical-vacuna-vph-adultas",
+      "fecha_programada": "2027-01-04",
+      "categoria_id": 2,
+      "categoria_nombre": "Prevención Cervical",
+      "paleta": "blanco_rosa",
+      "layout": "checklist",
+      "titulo": "Vacuna contra el VPH en adultas: puntos clave",
+      "fuente": "ESMO Essentials in Gynaecological Tumours (2024) y Atlas de Oncología Ginecológica (UNAM).",
+      "imagen_relativa": "onco-updates/entregas/18-cervical-vacuna-vph-adultas/oncoupdates-18-cervical-vacuna-vph-adultas.jpg",
+      "caption_relativa": "onco-updates/entregas/18-cervical-vacuna-vph-adultas/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
     }
   ]
 }
