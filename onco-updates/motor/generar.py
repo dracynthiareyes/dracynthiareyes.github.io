@@ -203,6 +203,12 @@ def main() -> None:
     )
     p_lote.add_argument("--cantidad", type=int, default=3, help="Entregas a generar (default: 3)")
     p_lote.add_argument("--banco", type=Path, default=BANCO_PATH, help="Ruta a banco_temas.json")
+    p_lote.add_argument(
+        "--formato",
+        choices=["carrusel", "clasico"],
+        default="carrusel",
+        help="Formato de salida: carrusel de 6 láminas (default) o infografía clásica de 1 imagen",
+    )
     p_lote.add_argument("--sin-render", action="store_true", help="Solo HTML y caption.md")
     p_lote.add_argument(
         "--sin-recarga",
@@ -289,11 +295,63 @@ def main() -> None:
         generados = []
         for tema, fecha_prog in zip(disponibles[:a_generar], fechas):
             spec = {**tema, "fecha_programada": fecha_prog}
-            reg = procesar_entrega(spec, historial, sin_render=args.sin_render)
+            reg = None
+            if args.formato == "carrusel" and not args.sin_render:
+                entregas = historial["entregas"]
+                ultima = entregas[-1] if entregas else None
+                numero = (ultima["numero"] + 1) if ultima else 1
+                ultima_paleta = ultima["paleta"] if ultima else None
+                paleta = spec.get("paleta") or siguiente_opcion(ultima_paleta, ORDEN_PALETAS)
+                if paleta == ultima_paleta:
+                    paleta = siguiente_opcion(paleta, ORDEN_PALETAS)
+                categoria_id = int(spec["categoria_id"])
+                categoria_nombre = spec.get("categoria_nombre") or CATEGORIAS[categoria_id]
+                slug = spec["slug"]
+                out_dir = ENTREGAS_DIR / f"{numero:02d}-{slug}" / "carrusel"
+                try:
+                    from generar_carrusel_ai import generar_carrusel_desde_tema
+
+                    jpgs = generar_carrusel_desde_tema(
+                        tema=spec,
+                        numero=numero,
+                        paleta=paleta,
+                        categoria_nombre=categoria_nombre,
+                        out_dir=out_dir,
+                    )
+                    rels = [str(p.relative_to(REPO_ROOT)) for p in jpgs]
+                    reg = {
+                        "numero": numero,
+                        "slug": slug,
+                        "fecha_programada": fecha_prog,
+                        "categoria_id": categoria_id,
+                        "categoria_nombre": categoria_nombre,
+                        "paleta": paleta,
+                        "formato": "carrusel",
+                        "layout": "carrusel_6",
+                        "titulo": spec["titulo"],
+                        "fuente": spec["fuente"],
+                        "imagen_relativa": rels[0],
+                        "imagenes_relativas": rels,
+                        "caption_relativa": str((out_dir / "caption.md").relative_to(REPO_ROOT)),
+                        "estado": "programada",
+                        "ig_media_id": None,
+                        "publicada_en": None,
+                    }
+                    entregas.append(reg)
+                except Exception as exc:
+                    print(
+                        f"[AVISO] No se pudo generar carrusel ilustrado para {slug} ({exc}). "
+                        "Usando formato clásico de respaldo."
+                    )
+
+            if reg is None:
+                reg = procesar_entrega(spec, historial, sin_render=args.sin_render)
+
             generados.append(reg)
             print(
                 f"[OK] OncoUpdates {reg['numero']:02d} ({reg['slug']}) | "
-                f"paleta={reg['paleta']} | layout={reg['layout']} | fecha={reg['fecha_programada']}"
+                f"formato={reg.get('formato', 'clasico')} | paleta={reg['paleta']} | "
+                f"layout={reg['layout']} | fecha={reg['fecha_programada']}"
             )
 
         guardar_historial(historial)

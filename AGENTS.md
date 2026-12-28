@@ -48,7 +48,7 @@ Nunca repetir la misma paleta en dos publicaciones consecutivas. Rotar entre est
 5. **Marfil / Crema & Guinda Dorado:** fondo `#FCF9F4`, acento `#A87B32`, oscuro `#6B1737`.
 
 ### Formatos disponibles (coexistentes)
-El motor soporta **dos formatos sin sobrescribirse entre sí** (controlados por `imagen_relativa` vs. `imagenes_relativas` en `onco-updates/historial.json` y detectados automáticamente por `onco-updates/motor/publicar_ig.py`):
+El motor soporta **dos formatos sin sobrescribirse entre sí** (controlados por `imagen_relativa` vs. `imagenes_relativas` en `onco-updates/historial.json` y detectados automáticamente por `onco-updates/motor/publicar_ig.py`). **Formato predeterminado oficial desde la Entrega #15 (28 dic 2026): Carrusel narrativo editorial de 6 láminas** (`--formato carrusel` en `generar.py lote-semanal`, con respaldo intacto en `--formato clasico`):
 
 1. **Infografía clásica (1 imagen · `onco-updates/motor/plantillas.py`):**
    - Alternar estructuras visuales (`grid_2x2`, `steps_3`, `myth_reality`, `checklist`).

@@ -7,6 +7,7 @@ Coexiste con plantillas.py (infografía clásica de 1 imagen) sin modificarlo ni
 from __future__ import annotations
 
 import os
+import shutil
 import struct
 import subprocess
 from pathlib import Path
@@ -16,9 +17,51 @@ ONCO_DIR = MOTOR_DIR.parent
 REPO_ROOT = ONCO_DIR.parent
 LOGO_URI = (REPO_ROOT / "assets" / "logo-cr.png").resolve().as_uri()
 AVATAR_PATH = MOTOR_DIR / "assets" / "dra_cynthia_avatar.jpg"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME_CANDIDATES = [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "google-chrome",
+    "google-chrome-stable",
+    "chromium",
+    "chromium-browser",
+]
 
 TOTAL_SLIDES = 6
+
+
+def resolver_chrome() -> str:
+    env_chrome = os.environ.get("CHROME_BIN", "").strip()
+    if env_chrome and (Path(env_chrome).exists() or shutil.which(env_chrome)):
+        return env_chrome
+    for cand in CHROME_CANDIDATES:
+        if Path(cand).exists():
+            return cand
+        found = shutil.which(cand)
+        if found:
+            return found
+    raise FileNotFoundError(
+        "No se encontró Google Chrome ni Chromium para renderizar el carrusel."
+    )
+
+
+def convertir_png_a_jpg(png_path: Path, jpg_path: Path, quality: int = 92) -> None:
+    if Path("/usr/bin/sips").exists():
+        env = {**os.environ, "TMPDIR": str(jpg_path.parent)}
+        subprocess.run(
+            [
+                "/usr/bin/sips", "-s", "format", "jpeg",
+                "-s", "formatOptions", str(quality),
+                str(png_path), "--out", str(jpg_path),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            env=env,
+        )
+        return
+    from PIL import Image
+
+    with Image.open(png_path) as img:
+        img.convert("RGB").save(jpg_path, "JPEG", quality=quality, optimize=True)
 
 TEMAS_PALETA = {
     "rosa_guinda": {
@@ -69,11 +112,52 @@ TEMAS_PALETA = {
         "footer_bg": "rgba(74, 37, 102, 0.045)",
         "footer_border": "rgba(74, 37, 102, 0.15)",
     },
+    "blanco_rosa": {
+        "dark": "#4D0F2B",
+        "primary": "#4D0F2B",
+        "primary_grad": "linear-gradient(135deg, #4D0F2B 0%, #C83E72 100%)",
+        "accent": "#C83E72",
+        "accent_soft": "#DC5588",
+        "muted": "#6B3D51",
+        "light_tint": "#FDE4EE",
+        "dark_sub": "#FBE3EC",
+        "dark_em": "#F9BDD4",
+        "pill_bg_soft": "rgba(255, 255, 255, 0.88)",
+        "border_soft": "rgba(200, 62, 114, 0.30)",
+        "badge_bg": "#FFF2F7",
+        "footer_bg": "rgba(77, 15, 43, 0.04)",
+        "footer_border": "rgba(77, 15, 43, 0.14)",
+    },
+    "marfil_dorado": {
+        "dark": "#54122B",
+        "primary": "#6B1737",
+        "primary_grad": "linear-gradient(135deg, #6B1737 0%, #8C244B 100%)",
+        "accent": "#A87B32",
+        "accent_soft": "#C99A3B",
+        "muted": "#6B4B40",
+        "light_tint": "#F4E8D5",
+        "dark_sub": "#F7EBD9",
+        "dark_em": "#F0CF8E",
+        "pill_bg_soft": "rgba(255, 253, 249, 0.86)",
+        "border_soft": "rgba(168, 123, 50, 0.34)",
+        "badge_bg": "#FCF9F4",
+        "footer_bg": "rgba(107, 23, 55, 0.045)",
+        "footer_border": "rgba(168, 123, 50, 0.22)",
+    },
 }
 
 
 def sample_corner_hex(img_path: Path) -> str:
     """Obtiene el color hex exacto de la esquina superior izquierda de una ilustración."""
+    try:
+        from PIL import Image
+
+        with Image.open(img_path) as img:
+            rgb = img.convert("RGB")
+            r, g, b = rgb.getpixel((12, 12))
+            return f"#{r:02X}{g:02X}{b:02X}"
+    except ImportError:
+        pass
     tmp = img_path.parent / f".corner_{img_path.stem}.bmp"
     env = {**os.environ, "TMPDIR": str(img_path.parent)}
     subprocess.run(
@@ -785,7 +869,7 @@ def generar_carrusel(spec: dict) -> list[Path]:
     slides.append(("lamina_06", _wrap_slide(6, pill_label, bg6, pal, s6_css, s6_body, custom_footer=s6_footer)))
 
     jpg_paths: list[Path] = []
-    env = {**os.environ, "TMPDIR": str(out_dir)}
+    chrome_bin = resolver_chrome()
     for name, html in slides:
         html_path = html_dir / f"{name}.html"
         png_path = out_dir / f".tmp_{name}.png"
@@ -793,7 +877,7 @@ def generar_carrusel(spec: dict) -> list[Path]:
         html_path.write_text(html, encoding="utf-8")
         subprocess.run(
             [
-                CHROME,
+                chrome_bin,
                 "--headless=new",
                 "--disable-gpu",
                 "--no-sandbox",
@@ -808,13 +892,7 @@ def generar_carrusel(spec: dict) -> list[Path]:
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
-        subprocess.run(
-            ["sips", "-s", "format", "jpeg", "-s", "formatOptions", "92", str(png_path), "--out", str(jpg_path)],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            env=env,
-        )
+        convertir_png_a_jpg(png_path, jpg_path, quality=92)
         png_path.unlink(missing_ok=True)
         jpg_paths.append(jpg_path)
 

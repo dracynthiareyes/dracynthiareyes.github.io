@@ -11,6 +11,10 @@ on:
         description: "Cantidad de entregas a generar (default 3)"
         required: false
         default: "3"
+      formato:
+        description: "Formato de salida (carrusel o clasico)"
+        required: false
+        default: "carrusel"
       forzar:
         description: "Generar aunque ya haya entregas pendientes programadas"
         type: boolean
@@ -39,14 +43,16 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-liberation fonts-dejavu-core
 
-      - name: Generar siguiente lote (y recargar banco con Gemini si se agota)
+      - name: Generar siguiente lote (carruseles + recarga con Gemini si se agota)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           INPUT_CANTIDAD: ${{ github.event.inputs.cantidad }}
+          INPUT_FORMATO: ${{ github.event.inputs.formato }}
           INPUT_FORZAR: ${{ github.event.inputs.forzar }}
         run: |
           CANTIDAD="${INPUT_CANTIDAD:-3}"
-          ARGS="--cantidad $CANTIDAD"
+          FORMATO="${INPUT_FORMATO:-carrusel}"
+          ARGS="--cantidad $CANTIDAD --formato $FORMATO"
           if [ "$INPUT_FORZAR" = "true" ]; then
             ARGS="$ARGS --forzar"
           fi

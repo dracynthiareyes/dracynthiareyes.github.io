@@ -280,14 +280,23 @@
       "categoria_id": 1,
       "categoria_nombre": "Patología Mamaria",
       "paleta": "marfil_dorado",
-      "layout": "myth_reality",
+      "layout": "carrusel_6",
       "titulo": "Cirugía conservadora y oncoplástica en mama",
       "fuente": "Guías NCCN de Cáncer de Mama (v3.2025).",
-      "imagen_relativa": "onco-updates/entregas/15-mama-cirugia-oncoplastica/oncoupdates-15-mama-cirugia-oncoplastica.jpg",
-      "caption_relativa": "onco-updates/entregas/15-mama-cirugia-oncoplastica/caption.md",
+      "imagen_relativa": "onco-updates/entregas/15-mama-cirugia-oncoplastica/carrusel/lamina_01.jpg",
+      "caption_relativa": "onco-updates/entregas/15-mama-cirugia-oncoplastica/carrusel/caption.md",
       "estado": "programada",
       "ig_media_id": null,
-      "publicada_en": null
+      "publicada_en": null,
+      "formato": "carrusel",
+      "imagenes_relativas": [
+        "onco-updates/entregas/15-mama-cirugia-oncoplastica/carrusel/lamina_01.jpg",
+        "onco-updates/entregas/15-mama-cirugia-oncoplastica/carrusel/lamina_02.jpg",
+        "onco-updates/entregas/15-mama-cirugia-oncoplastica/carrusel/lamina_03.jpg",
+        "onco-updates/entregas/15-mama-cirugia-oncoplastica/carrusel/lamina_04.jpg",
+        "onco-updates/entregas/15-mama-cirugia-oncoplastica/carrusel/lamina_05.jpg",
+        "onco-updates/entregas/15-mama-cirugia-oncoplastica/carrusel/lamina_06.jpg"
+      ]
     },
     {
       "numero": 16,
@@ -296,14 +305,23 @@
       "categoria_id": 1,
       "categoria_nombre": "Patología Mamaria",
       "paleta": "rosa_guinda",
-      "layout": "steps_3",
+      "layout": "carrusel_6",
       "titulo": "Mastografía y ultrasonido: cómo entender tu BI-RADS",
       "fuente": "Guías NCCN de Cáncer de Mama v3.2025 y Clasificación OMS de Tumores de Mama.",
-      "imagen_relativa": "onco-updates/entregas/16-mama-entender-birads/oncoupdates-16-mama-entender-birads.jpg",
-      "caption_relativa": "onco-updates/entregas/16-mama-entender-birads/caption.md",
+      "imagen_relativa": "onco-updates/entregas/16-mama-entender-birads/carrusel/lamina_01.jpg",
+      "caption_relativa": "onco-updates/entregas/16-mama-entender-birads/carrusel/caption.md",
       "estado": "programada",
       "ig_media_id": null,
-      "publicada_en": null
+      "publicada_en": null,
+      "formato": "carrusel",
+      "imagenes_relativas": [
+        "onco-updates/entregas/16-mama-entender-birads/carrusel/lamina_01.jpg",
+        "onco-updates/entregas/16-mama-entender-birads/carrusel/lamina_02.jpg",
+        "onco-updates/entregas/16-mama-entender-birads/carrusel/lamina_03.jpg",
+        "onco-updates/entregas/16-mama-entender-birads/carrusel/lamina_04.jpg",
+        "onco-updates/entregas/16-mama-entender-birads/carrusel/lamina_05.jpg",
+        "onco-updates/entregas/16-mama-entender-birads/carrusel/lamina_06.jpg"
+      ]
     },
     {
       "numero": 17,
@@ -312,14 +330,23 @@
       "categoria_id": 1,
       "categoria_nombre": "Patología Mamaria",
       "paleta": "azul_clinico",
-      "layout": "myth_reality",
+      "layout": "carrusel_6",
       "titulo": "Mitos frecuentes sobre la mastografía de tamizaje",
       "fuente": "Guías NCCN de Cáncer de Mama v3.2025.",
-      "imagen_relativa": "onco-updates/entregas/17-mama-mitos-mastografia/oncoupdates-17-mama-mitos-mastografia.jpg",
-      "caption_relativa": "onco-updates/entregas/17-mama-mitos-mastografia/caption.md",
+      "imagen_relativa": "onco-updates/entregas/17-mama-mitos-mastografia/carrusel/lamina_01.jpg",
+      "caption_relativa": "onco-updates/entregas/17-mama-mitos-mastografia/carrusel/caption.md",
       "estado": "programada",
       "ig_media_id": null,
-      "publicada_en": null
+      "publicada_en": null,
+      "formato": "carrusel",
+      "imagenes_relativas": [
+        "onco-updates/entregas/17-mama-mitos-mastografia/carrusel/lamina_01.jpg",
+        "onco-updates/entregas/17-mama-mitos-mastografia/carrusel/lamina_02.jpg",
+        "onco-updates/entregas/17-mama-mitos-mastografia/carrusel/lamina_03.jpg",
+        "onco-updates/entregas/17-mama-mitos-mastografia/carrusel/lamina_04.jpg",
+        "onco-updates/entregas/17-mama-mitos-mastografia/carrusel/lamina_05.jpg",
+        "onco-updates/entregas/17-mama-mitos-mastografia/carrusel/lamina_06.jpg"
+      ]
     },
     {
       "numero": 18,
@@ -328,14 +355,23 @@
       "categoria_id": 2,
       "categoria_nombre": "Prevención Cervical",
       "paleta": "blanco_rosa",
-      "layout": "checklist",
+      "layout": "carrusel_6",
       "titulo": "Vacuna contra el VPH en adultas: puntos clave",
       "fuente": "ESMO Essentials in Gynaecological Tumours (2024) y Atlas de Oncología Ginecológica (UNAM).",
-      "imagen_relativa": "onco-updates/entregas/18-cervical-vacuna-vph-adultas/oncoupdates-18-cervical-vacuna-vph-adultas.jpg",
-      "caption_relativa": "onco-updates/entregas/18-cervical-vacuna-vph-adultas/caption.md",
+      "imagen_relativa": "onco-updates/entregas/18-cervical-vacuna-vph-adultas/carrusel/lamina_01.jpg",
+      "caption_relativa": "onco-updates/entregas/18-cervical-vacuna-vph-adultas/carrusel/caption.md",
       "estado": "programada",
       "ig_media_id": null,
-      "publicada_en": null
+      "publicada_en": null,
+      "formato": "carrusel",
+      "imagenes_relativas": [
+        "onco-updates/entregas/18-cervical-vacuna-vph-adultas/carrusel/lamina_01.jpg",
+        "onco-updates/entregas/18-cervical-vacuna-vph-adultas/carrusel/lamina_02.jpg",
+        "onco-updates/entregas/18-cervical-vacuna-vph-adultas/carrusel/lamina_03.jpg",
+        "onco-updates/entregas/18-cervical-vacuna-vph-adultas/carrusel/lamina_04.jpg",
+        "onco-updates/entregas/18-cervical-vacuna-vph-adultas/carrusel/lamina_05.jpg",
+        "onco-updates/entregas/18-cervical-vacuna-vph-adultas/carrusel/lamina_06.jpg"
+      ]
     }
   ]
 }

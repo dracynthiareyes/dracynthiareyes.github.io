@@ -1,6 +1,6 @@
 # Resumen de conversación y estado del proyecto — OncoUpdates
 
-**Última actualización:** 13 de diciembre de 2026  
+**Última actualización:** 27 de diciembre de 2026  
 **Objetivo:** Crear y automatizar la generación y publicación de contenido educativo (**OncoUpdates**) en Instagram (`@dracynthiareyes`) y Página de Facebook de la Dra. Cynthia Reyes López, 3 veces por semana (lunes, miércoles y viernes a las 09:17 AM CDMX), basado en sus guías clínicas oficiales.
 
 ---
@@ -10,8 +10,9 @@
 2. **Formatos coexistentes aprobados (1080×1350 px, 4:5, `.jpg`):**
    - **Formato clásico (1 imagen):** Infografía vertical en 4 layouts (`grid_2x2`, `steps_3`, `myth_reality`, `checklist`) generada por `onco-updates/motor/plantillas.py`. Se mantiene 100% intacto como opción/respaldo.
    - **Nuevo formato carrusel narrativo (6 láminas editoriales ilustradas):** Generado por `onco-updates/motor/carrusel.py`, inspirado en un estilo de dibujo limpio y cálido pero con identidad 100% propia de la Dra. Cynthia (tinta en tono oscuro de cada paleta, acentos dorados, diagramas anatómicos amigables y avatar ilustrado oficial de la Dra. con sus rasgos y lentes carey en `onco-updates/motor/assets/dra_cynthia_avatar.jpg`).
-3. **Semana de prueba acordada (14 al 18 de diciembre de 2026):**
-   - Probar el formato de **carrusel de 6 láminas** durante una semana completa (Entregas 09, 10 y 11) sin borrar el formato clásico, para evaluar alcance, guardados e interacción antes de decidir si se adopta definitivamente o se alternan ambos formatos.
+3. **Adopción oficial del formato carrusel (27 de diciembre de 2026):**
+   - Tras la buena recepción de la semana de prueba (#09–#11), se adopta el **carrusel ilustrado de 6 láminas** como formato predeterminado para todas las entregas a partir de la **#15 (lunes 28 dic 2026)**, conservando `plantillas.py` (`--formato clasico`) intacto como respaldo.
+   - `carrusel.py` ahora soporta las 5 paletas oficiales y funciona tanto en macOS como en Linux (GitHub Actions); `generar_carrusel_ai.py` automatiza guion + 3 ilustraciones con Gemini (`gemini-helium` + `gemini-nano-banana-2.1`) en `oncoupdates-generar-lote.yml`.
 4. **Elementos obligatorios en cada entrega:**
    - Identidad visual alineada con `index.html`, monograma `assets/logo-cr.png`, sello `OncoUpdates · XX`, handle `@dracynthiareyes`, CTA **Agenda tu consulta · Datos de contacto en la bio** y **fuentes clínicas exactas** (en el bloque final de la Lámina 6 del carrusel o al pie de la infografía clásica) + caption en `caption.md`.
 5. **Canales y horario:** Publicación automática vía **Meta Graph API (`v21.0`)** y **GitHub Actions** en **Instagram** y **Página de Facebook** los **lunes, miércoles y viernes a las 09:17 AM CDMX (`America/Mexico_City`)**.
