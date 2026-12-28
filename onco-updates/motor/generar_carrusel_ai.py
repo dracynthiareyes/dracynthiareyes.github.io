@@ -69,7 +69,7 @@ REGLAS DEL GUION (español de México, empático, claro, sin alarmismo, riguroso
 - `s5_bullets_html`: Exactamente 3 viñetas clínicas claras (máx. 110 caracteres cada una) iniciando con `<strong>...</strong>`.
 - `s5_note`: Nota empática de cierre aclarando que síntomas o estudios no equivalen automáticamente a cáncer (máx. 115 caracteres).
 - `s6_quote_html`: Frase cálida de la Dra. Cynthia entre comillas «...» (máx. 130 caracteres) con 1 frase corta en `<strong>...</strong>`.
-- `caption`: Texto completo en texto plano SIN asteriscos de Markdown (`**` ni `*`), empático, con invitación a deslizar, aclaración sin alarmismo, CTA ("Agenda tu consulta presencial en WTC CDMX o en modalidad Virtual — encuentra todos los datos de contacto en la bio de @dracynthiareyes"), fuentes clínicas exactas, aviso educativo y 8–10 hashtags empezando por `#OncoUpdates #DraCynthiaReyes #GinecologiaOncologica`.
+- `caption`: Texto completo en texto plano SIN asteriscos de Markdown (`**` ni `*`), empático, con invitación a deslizar, aclaración sin alarmismo, CTA ("Agenda tu consulta presencial en WTC CDMX o en modalidad Virtual por WhatsApp al 55 8006 5948 o por mensaje directo" — NO menciones "en la bio"), fuentes clínicas exactas, aviso educativo y 8–10 hashtags empezando por `#OncoUpdates #DraCynthiaReyes #GinecologiaOncologica`.
 
 REGLAS DE LOS 3 PROMPTS DE ILUSTRACIÓN (en inglés, SIN texto ni letras dentro de la imagen):
 - Todas deben especificar: clean editorial medical illustration, delicate smooth ink outlines in the palette dark color (never harsh black), soft matte pastel fills, subtle antique gold (#C99A3B) accents, completely flat uniform solid background color with ZERO gradients, ZERO shadows on edges, ZERO text, ZERO letters, ZERO watermarks.

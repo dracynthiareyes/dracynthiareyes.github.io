@@ -6,7 +6,7 @@ Durante años se pensó que operar la mama implicaba siempre una cirugía radica
 
 Si ya cuentas con un diagnóstico o deseas una segunda opinión quirúrgica en patología mamaria, será un gusto acompañarte en consulta presencial en WTC CDMX o en modalidad de Consulta Virtual.
 
-📩 Agenda tu consulta — encuentras todos los datos de contacto en la bio de @dracynthiareyes.
+📩 Agenda tu consulta por WhatsApp al 55 8006 5948 o por mensaje directo.
 
 📚 Fuentes clínicas: Guías NCCN de Cáncer de Mama (v3.2025) y Clasificación OMS de Tumores de Mama.
 ℹ️ Contenido educativo · No sustituye una consulta médica personalizada.

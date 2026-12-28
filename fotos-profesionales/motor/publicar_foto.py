@@ -12,7 +12,7 @@ Flujo diseñado para la Dra. Cynthia Reyes López (@dracynthiareyes):
          a) Revisar privacidad médica y políticas de Instagram (sin sangre explícita,
             sin rostros de pacientes ni datos clínicos legibles en pantallas/expedientes).
          b) Redactar un caption cálido, profesional y natural con invitación a agendar
-            consulta (WTC CDMX y Consulta Virtual, datos de contacto en la bio).
+            consulta (WTC CDMX y Consulta Virtual, WhatsApp 55 8006 5948 o mensaje directo).
      - Si una foto requiere revisión, la mueve a `03-Revisar/` (si se configuró), la
        registra en `historial.json` y continúa con la siguiente foto más reciente.
      - Guarda el JPG procesado en `fotos-profesionales/publicadas/` y lo registra con
@@ -87,7 +87,7 @@ REGLAS PARA EL CAPTION (en español de México):
 - **NUNCA inventes** nombres de congresos, hospitales, ciudades, fechas, premios ni datos que no aparezcan claramente en la imagen o en la nota proporcionada.
 - Conecta la escena con el cuidado de la salud femenina, la prevención, el acompañamiento cercano o la actualización constante en ginecología y ginecología oncológica.
 - Longitud ideal: 2 a 4 párrafos cortos (fáciles de leer en celular, aprox. 70 a 140 palabras en total), con uso muy moderado y elegante de emojis (2 a 4 en todo el texto).
-- Incluye SIEMPRE al final una invitación clara a agendar consulta presencial en WTC Ciudad de México o en modalidad Consulta Virtual, indicando que los **datos de contacto están en la bio** (`@dracynthiareyes`).
+- Incluye SIEMPRE al final una invitación clara a agendar consulta presencial en WTC Ciudad de México o en modalidad Consulta Virtual por WhatsApp al **55 8006 5948** o por **mensaje directo** (NO menciones "en la bio" ni "datos de contacto en la bio").
 - Cierra con 4 a 6 hashtags relevantes empezando por `#DraCynthiaReyes #GinecologiaOncologica #GinecologiaCDMX` (NO uses `#OncoUpdates`, ya que ese hashtag se reserva para la serie de infografías educativas).
 """
 

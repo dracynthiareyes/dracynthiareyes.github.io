@@ -495,7 +495,7 @@ def generar_html(data: dict, logo_rel_path: str = "../../../assets/logo-cr.png")
         </div>
         <div class="cta-pill">
           <span class="cta-title">Agenda tu consulta</span>
-          <span class="cta-sub">Datos de contacto en la bio</span>
+          <span class="cta-sub">WhatsApp 55 8006 5948 o DM</span>
         </div>
       </div>
       <div class="source-bar">
@@ -523,8 +523,8 @@ def generar_caption(data: dict) -> str:
         f"{data['caption_intro'].strip()}\n\n"
         f"{data['caption_cuerpo'].strip()}\n\n"
         f"{aclaracion.strip()}\n\n"
-        f"Agenda tu consulta presencial en WTC Ciudad de México o en modalidad virtual — "
-        f"encuentra todos los datos de contacto en la bio de @dracynthiareyes.\n\n"
+        f"Agenda tu consulta presencial en WTC Ciudad de México o en modalidad virtual "
+        f"por WhatsApp al 55 8006 5948 o por mensaje directo.\n\n"
         f"Fuente clínica: {data['fuente'].strip()}\n"
         f"Contenido educativo · No sustituye una consulta médica.\n\n"
         f"{todos_hashtags}\n"

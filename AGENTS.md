@@ -69,7 +69,7 @@ El motor soporta **dos formatos sin sobrescribirse entre sí** (controlados por 
   - Etiqueta `OncoUpdates · XX` + categoría del tema.
   - Logo circular `assets/logo-cr.png`.
   - Usuario `@dracynthiareyes` y subtítulo profesional (`Dra. Cynthia Reyes López · Ginecología Oncológica (CONACEM) · WTC CDMX y Consulta Virtual`).
-  - Llamado a la acción visible: **Agenda tu consulta · Datos de contacto en la bio**.
+  - Llamado a la acción visible: **Agenda tu consulta · WhatsApp 55 8006 5948 o DM**.
   - **Fuentes clínicas exactas** visibles (al pie de la infografía clásica o en el bloque de cierre de la Lámina 6 del carrusel) + nota breve (*Contenido educativo · No sustituye consulta médica*).
 - **Renderizado recomendado:** Generar HTML/CSS autocontenido, renderizar con Chrome headless y convertir a `.jpg` para garantizar cero errores tipográficos en términos médicos:
   ```bash
@@ -84,7 +84,7 @@ El motor soporta **dos formatos sin sobrescribirse entre sí** (controlados por 
 ### Requisitos obligatorios en cada texto (caption)
 - Tono empático, claro, riguroso y accesible para pacientes (sin alarmismo).
 - Aclarar cuando aplique que tener síntomas no equivale automáticamente a cáncer, pero amerita valoración oportuna.
-- Invitar siempre a **agendar consulta** (presencial en WTC CDMX o virtual) mencionando que los **datos de contacto están en la bio** (`@dracynthiareyes`).
+- Invitar siempre a **agendar consulta** (presencial en WTC CDMX o virtual) por **WhatsApp al 55 8006 5948 o por mensaje directo** (no usar "datos de contacto en la bio").
 - Incluir la **fuente clínica exacta** y breve aviso informativo.
 - Hashtags relevantes empezando por `#OncoUpdates` `#DraCynthiaReyes` `#GinecologiaOncologica`.
 

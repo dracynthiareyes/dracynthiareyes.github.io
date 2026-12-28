@@ -6,7 +6,7 @@ Aunque el beneficio máximo es antes de la exposición al virus, la vacunación 
 
 Si tienes dudas sobre si la vacuna es recomendable en tu caso o te toca tu revisión anual, agenda tu consulta presencial en WTC CDMX o en modalidad de Consulta Virtual.
 
-📩 Encuentra todos los datos de contacto en la bio de @dracynthiareyes.
+📩 Agenda tu cita por WhatsApp al 55 8006 5948 o por mensaje directo.
 
 📚 Fuentes clínicas: ESMO Essentials in Gynaecological Tumours (2024) y Atlas de Oncología Ginecológica (UNAM).
 ℹ️ Contenido educativo · No sustituye una consulta médica personalizada.

@@ -6,7 +6,7 @@ La mastografía de tamizaje utiliza una dosis mínima de radiación y permite id
 
 ¿Te toca tu chequeo anual o tienes dudas sobre qué estudio corresponde a tu edad? Agenda tu consulta presencial en WTC CDMX o en modalidad de Consulta Virtual.
 
-📩 Encuentra todos los datos de contacto en la bio de @dracynthiareyes.
+📩 Agenda tu cita por WhatsApp al 55 8006 5948 o por mensaje directo.
 
 📚 Fuentes clínicas: Guías NCCN de Cáncer de Mama (v3.2025) y Clasificación OMS de Tumores de Mama.
 ℹ️ Contenido educativo · No sustituye una consulta médica personalizada.
