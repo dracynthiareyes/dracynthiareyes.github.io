@@ -285,9 +285,9 @@
       "fuente": "Guías NCCN de Cáncer de Mama (v3.2025).",
       "imagen_relativa": "onco-updates/entregas/15-mama-cirugia-oncoplastica/carrusel/lamina_01.jpg",
       "caption_relativa": "onco-updates/entregas/15-mama-cirugia-oncoplastica/carrusel/caption.md",
-      "estado": "programada",
-      "ig_media_id": null,
-      "publicada_en": null,
+      "estado": "publicada",
+      "ig_media_id": "18137775403705654",
+      "publicada_en": "2026-12-28T09:17:51.499695-06:00",
       "formato": "carrusel",
       "imagenes_relativas": [
         "onco-updates/entregas/15-mama-cirugia-oncoplastica/carrusel/lamina_01.jpg",
@@ -296,7 +296,8 @@
         "onco-updates/entregas/15-mama-cirugia-oncoplastica/carrusel/lamina_04.jpg",
         "onco-updates/entregas/15-mama-cirugia-oncoplastica/carrusel/lamina_05.jpg",
         "onco-updates/entregas/15-mama-cirugia-oncoplastica/carrusel/lamina_06.jpg"
-      ]
+      ],
+      "fb_post_id": "435562266315118_122224878062593491"
     },
     {
       "numero": 16,
