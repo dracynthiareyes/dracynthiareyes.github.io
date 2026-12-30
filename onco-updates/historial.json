@@ -311,9 +311,9 @@
       "fuente": "Guías NCCN de Cáncer de Mama v3.2025 y Clasificación OMS de Tumores de Mama.",
       "imagen_relativa": "onco-updates/entregas/16-mama-entender-birads/carrusel/lamina_01.jpg",
       "caption_relativa": "onco-updates/entregas/16-mama-entender-birads/carrusel/caption.md",
-      "estado": "programada",
-      "ig_media_id": null,
-      "publicada_en": null,
+      "estado": "publicada",
+      "ig_media_id": "18124842253957786",
+      "publicada_en": "2026-12-30T09:17:47.170932-06:00",
       "formato": "carrusel",
       "imagenes_relativas": [
         "onco-updates/entregas/16-mama-entender-birads/carrusel/lamina_01.jpg",
@@ -322,7 +322,8 @@
         "onco-updates/entregas/16-mama-entender-birads/carrusel/lamina_04.jpg",
         "onco-updates/entregas/16-mama-entender-birads/carrusel/lamina_05.jpg",
         "onco-updates/entregas/16-mama-entender-birads/carrusel/lamina_06.jpg"
-      ]
+      ],
+      "fb_post_id": "435562266315118_122225094416593491"
     },
     {
       "numero": 17,
