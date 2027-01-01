@@ -337,9 +337,9 @@
       "fuente": "Guías NCCN de Cáncer de Mama v3.2025.",
       "imagen_relativa": "onco-updates/entregas/17-mama-mitos-mastografia/carrusel/lamina_01.jpg",
       "caption_relativa": "onco-updates/entregas/17-mama-mitos-mastografia/carrusel/caption.md",
-      "estado": "programada",
-      "ig_media_id": null,
-      "publicada_en": null,
+      "estado": "publicada",
+      "ig_media_id": "18022568714975750",
+      "publicada_en": "2027-01-01T09:17:43.420419-06:00",
       "formato": "carrusel",
       "imagenes_relativas": [
         "onco-updates/entregas/17-mama-mitos-mastografia/carrusel/lamina_01.jpg",
@@ -348,7 +348,8 @@
         "onco-updates/entregas/17-mama-mitos-mastografia/carrusel/lamina_04.jpg",
         "onco-updates/entregas/17-mama-mitos-mastografia/carrusel/lamina_05.jpg",
         "onco-updates/entregas/17-mama-mitos-mastografia/carrusel/lamina_06.jpg"
-      ]
+      ],
+      "fb_post_id": "435562266315118_122225304884593491"
     },
     {
       "numero": 18,
