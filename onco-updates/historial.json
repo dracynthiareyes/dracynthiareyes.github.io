@@ -375,6 +375,54 @@
         "onco-updates/entregas/18-cervical-vacuna-vph-adultas/carrusel/lamina_05.jpg",
         "onco-updates/entregas/18-cervical-vacuna-vph-adultas/carrusel/lamina_06.jpg"
       ]
+    },
+    {
+      "numero": 19,
+      "slug": "cervical-lesiones-nic-significado",
+      "fecha_programada": "2027-01-06",
+      "categoria_id": 2,
+      "categoria_nombre": "Prevención Cervical",
+      "paleta": "lila_ciruela",
+      "layout": "grid_2x2",
+      "titulo": "Lesiones cervicales NIC 1, 2 y 3: qué significan",
+      "fuente": "ESMO Essentials in Gynaecological Tumours (2024) y Atlas de Oncología Ginecológica (UNAM).",
+      "imagen_relativa": "onco-updates/entregas/19-cervical-lesiones-nic-significado/oncoupdates-19-cervical-lesiones-nic-significado.jpg",
+      "caption_relativa": "onco-updates/entregas/19-cervical-lesiones-nic-significado/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
+    },
+    {
+      "numero": 20,
+      "slug": "ovario-mitos-ca125",
+      "fecha_programada": "2027-01-08",
+      "categoria_id": 3,
+      "categoria_nombre": "Salud Ovárica",
+      "paleta": "marfil_dorado",
+      "layout": "myth_reality",
+      "titulo": "Mitos y realidades del marcador tumoral CA-125",
+      "fuente": "Guías NCCN de Cáncer de Ovario 2025–2027 y ESMO Essentials in Gynaecological Tumours (2024).",
+      "imagen_relativa": "onco-updates/entregas/20-ovario-mitos-ca125/oncoupdates-20-ovario-mitos-ca125.jpg",
+      "caption_relativa": "onco-updates/entregas/20-ovario-mitos-ca125/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
+    },
+    {
+      "numero": 21,
+      "slug": "ovario-estudio-masa-anexial",
+      "fecha_programada": "2027-01-11",
+      "categoria_id": 3,
+      "categoria_nombre": "Salud Ovárica",
+      "paleta": "rosa_guinda",
+      "layout": "steps_3",
+      "titulo": "¿Cómo se estudia una masa anexial paso a paso?",
+      "fuente": "Guías NCCN de Cáncer de Ovario 2025–2027 y ESMO Essentials in Gynaecological Tumours (2024).",
+      "imagen_relativa": "onco-updates/entregas/21-ovario-estudio-masa-anexial/oncoupdates-21-ovario-estudio-masa-anexial.jpg",
+      "caption_relativa": "onco-updates/entregas/21-ovario-estudio-masa-anexial/caption.md",
+      "estado": "programada",
+      "ig_media_id": null,
+      "publicada_en": null
     }
   ]
 }
